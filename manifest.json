@@ -1,0 +1,31 @@
+{
+  "schema": "pc-manifest/1",
+  "problem": "PC-10932",
+  "hash_algorithm": "sha256",
+  "file_count": 23,
+  "files": {
+    "LICENSE": "4e44f4eea6c25a6ee9898d94f5fa84c98223cad6148d5af8adad3a60c69b1809",
+    "README.md": "043a92147a550250bba2adf05327504b3e9d2a427bfea8fa05359353e1e1d7e8",
+    "log.md": "0cbe85dde3d6c4be4f5a45f8821d80d32085d276d5fbad22c1c6d492506de076",
+    "proof.md": "f6c30bc4e9c9b39449008475ba9fbc9fe764474881471c746f1534ca400d4bd2",
+    "verify.sh": "09302e0b569e23166dff059b29be08f0658ade32bfd763f7d86c3f6b2f70799d",
+    "data/audit_report.json": "5ddef6337ae11eed1715e028a572c4e44b1adc9f5c631f7a924eb628526b97d4",
+    "data/crosscheck_results.json": "e007be4a394bdcda1920369a4aa4cdc79766cc0cd6cb6c72b781be0fdd140353",
+    "data/jones2024_table2.json": "fbebf09b916ffa9b25a65991ff12b727d4784c4d20a57d8e00d088dec19f7e2d",
+    "data/results_t1.json": "73ec0c6bd1a4214440e882126ac9efb90dc05e2b1709d28bc0616da305dea9c7",
+    "data/results_t2.json": "a54eb23181c018e9a0719608dc1194c51c2b1cf866505c39c24b5d70a41ff44f",
+    "data/results_t3.json": "8b6aa83a252398987662ab8095e060f9d6f0ea57e99f9358b44160ef59dfc074",
+    "data/results_t4.json": "d4f83f9f05da17d486406b020b5b2602017ca50b5a6b5d13861dd093e4188342",
+    "data/results_t5.json": "d860f1960fd49684f906d57c8f21b57746a1ec699401123607d8f03a0b2b42d6",
+    "scripts/audit_literature.py": "c7aefbb8191987024e6c9ddec61a21881e0543968bbf14800485561b33de6031",
+    "scripts/build_manifest.py": "382c86933cb3b6d9572c8a56060d28b3c78b240a61378c5fe798249febb4b4c0",
+    "scripts/check_all.py": "3b5844150ad770f6f5bf655e5b1173cccdd3861c5c4ae78ae37e3205aeccf881",
+    "scripts/crosscheck.cpp": "58af52230cca02945ccf344885da057824b8f0bb097a613a9237b9125d2c5f74",
+    "scripts/prove_theorem_1.py": "d959be26e566f6729672ff460ded1dc815bb72536aa5481ec927cf66afbd4cb1",
+    "scripts/prove_theorem_2.py": "c008d2c9e246c55953001d62c3724e50b6a34427bc41556b08bd802ca4ab5d4a",
+    "scripts/prove_theorem_3.py": "ba0a7170d42ee091e31c3eff1f2532f4ed3800169a00f99c5aaa1eb48effbc42",
+    "scripts/prove_theorem_4.py": "9f46288358236ae10fed22827199ea2ba5cbadca99ed61c305d4fa8d530791c5",
+    "scripts/prove_theorem_5.py": "882780e1c78fa6befd2c1748bc0b4cac5949d5a47a89ea076d15c74685075168",
+    "trace/events.jsonl": "df4ea086cb632cea9c24f31ff00c159827fd9056f1a5773b5e51a3ddbc83a735"
+  }
+}
