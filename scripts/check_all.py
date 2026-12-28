@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Master verification & 24-test adversarial tamper suite for PC-10932.
+"""Master verification & adversarial tamper suite for PC-10932 (29 tests with manifest, 27 without).
 
 Modes:
-  python3 -B scripts/check_all.py                       # verify saved data + C++17 + 24 tamper tests + manifest
+  python3 -B scripts/check_all.py                       # verify saved data + C++17 + 29 tamper tests + manifest
   python3 -B scripts/check_all.py --recompute           # recompute all T1-T5 + audit first
   python3 -B scripts/check_all.py --skip-manifest       # skip manifest SHA-256 check (before final build_manifest)
 """
@@ -126,14 +126,40 @@ def verify_all_data(data_dir: str, check_manifest_dir: str | None = None) -> Non
     assert ens["dm_scatter_0p3"]["mean_log_fg_alfalfa_det"] > ens["dm_scatter_0p3"]["mean_log_fg_all"], "T5 ALFALFA upward bias failed"
     assert ens["baryons_only_no_scatter"]["f_q_true"] > ens["dm_no_scatter"]["f_q_true"], "T5 baryon-only over-quenching failed"
     assert ens["dm_scatter_0p3_cgm_plus_0p5dex"]["f_q_true"] > ens["dm_scatter_0p3"]["f_q_true"], "T5 +0.5dex CGM must raise f_q"
+    mpars = cpp["forward_model_ensemble"]["model_parameters"]
+    assert mpars["depletion_tau_gyr"] == 2.5 and mpars["t_since_range_gyr"] == [0.3, 4.0], "T5 depletion params"
+    assert mpars["baseline_quench_threshold_mhi_over_mstar"] == 0.15, "T5 baseline threshold"
+    abl = cpp["forward_model_ensemble"]["sensitivity_ablations"]
+    sr = abl["summary_ratios"]
+    exp_t1_sc = abl["threshold_mhi_over_mstar_lt_1"]["dm_scatter_0p5"]["f_q_true"] / abl["threshold_mhi_over_mstar_lt_1"]["dm_scatter_0p3"]["f_q_true"]
+    exp_t1_cgm = abl["threshold_mhi_over_mstar_lt_1"]["dm_scatter_0p3_cgm_plus_0p5dex"]["f_q_true"] / abl["threshold_mhi_over_mstar_lt_1"]["dm_scatter_0p3"]["f_q_true"]
+    assert abs(sr["thresh_lt_1p0_scatter_0p5_over_0p3"] - exp_t1_sc) < 1e-12, "T5 ablation scatter ratio mismatch"
+    assert abs(sr["thresh_lt_1p0_cgm_plus_0p5_over_0p3"] - exp_t1_cgm) < 1e-12, "T5 ablation CGM ratio mismatch"
+    assert abl["no_rps_depletion_only"]["sigma_0p5"]["f_q_true"] > 0.0, "T5 no-RPS depletion tail check"
+    assert abl["threshold_mhi_over_mstar_lt_1"]["dm_no_scatter"]["f_q_true"] > 0.30, "T5 lt1 dm_no_scatter check"
+    assert sr["thresh_lt_1p0_cgm_plus_0p5_over_0p3"] > sr["thresh_lt_1p0_scatter_0p5_over_0p3"], "T5 lt1 ordering check"
 
-    # Dynamic audit checks (must be strictly dynamic, no verified/confirmed booleans)
+    # Audit checks (strictly separated categories; zero verified/confirmed booleans)
     assert aud["n_checked_by_calculation"] == len(aud["checked_by_calculation"]), "Audit count mismatch"
     assert aud["n_flagged"] == sum(1 for e in aud["checked_by_calculation"] if e["status"] == "flagged"), "Audit flagged count"
     assert aud["n_pass"] == sum(1 for e in aud["checked_by_calculation"] if e["status"] == "pass"), "Audit pass count"
+    assert aud["n_textual_discrepancies_manual_reading"] == len(aud["textual_discrepancies_manual_reading"]), "Audit manual disc count"
+    assert aud["n_modeling_sensitivity_notes"] == len(aud["modeling_sensitivity_notes"]), "Audit modeling notes count"
+    assert aud["n_manual_reading_only"] == len(aud["manual_reading_only"]), "Audit manual bibliography count"
     assert aud["n_flagged"] >= 4, "Audit expected >=4 flagged entries"
+    calc_ids = {e["id"] for e in aud["checked_by_calculation"]}
+    assert "samuel23_impulsiveness_vs_crossing_time" not in calc_ids, "Samuel+23 must not be in checked_by_calculation"
+    assert "jones24_rps_toy_model_dm_and_vmax_sensitivity" not in calc_ids, "Jones+24 toy model must not be flagged"
+    assert "elves3_sec_iv2_radial_tq_polarity_reversal" not in calc_ids, "ELVES III prose contradiction must not be in checked_by_calculation"
     for e in aud["checked_by_calculation"]:
         assert e["status"] in {"pass", "flagged"}, "Invalid audit status"
+        assert "verified" not in e and "confirmed" not in e, "Hardcoded boolean key forbidden"
+    for e in aud["textual_discrepancies_manual_reading"]:
+        assert e["classification"] == "noted_manual_reading", "Invalid manual discrepancy classification"
+        assert "verified" not in e and "confirmed" not in e, "Hardcoded boolean key forbidden"
+    for e in aud["modeling_sensitivity_notes"]:
+        assert e["classification"] in {"modeling_choice", "context_note"}, "Invalid modeling note classification"
+        assert e.get("status") != "flagged", "Modeling notes must not carry flagged status"
         assert "verified" not in e and "confirmed" not in e, "Hardcoded boolean key forbidden"
 
     # Manifest SHA-256 verification
@@ -150,7 +176,7 @@ def verify_all_data(data_dir: str, check_manifest_dir: str | None = None) -> Non
 
 
 def run_tamper_suite(check_manifest: bool) -> int:
-    """24 adversarial tamper tests executed inside an isolated temporary directory."""
+    """Adversarial tamper tests executed inside an isolated temporary directory."""
     def mutate(filename: str, fn):
         def _apply(d: str, mdir: str | None) -> None:
             p = os.path.join(d, filename)
@@ -188,8 +214,11 @@ def run_tamper_suite(check_manifest: bool) -> int:
         ("T5_cpp_nfw_tol", mutate("results_t5.json", lambda o: o["crosscheck_diffs"].__setitem__("max_nfw_gz_abs_diff", 1e-3))),
         ("T5_orbit_energy_err", mutate("results_t5.json", lambda o: o["python_reference_orbits"][0].__setitem__("max_rel_energy_err", 0.01))),
         ("T5_alfalfa_bias_flip", mutate("crosscheck_results.json", lambda o: o["forward_model_ensemble"]["modes"]["dm_scatter_0p3"].__setitem__("mean_log_fg_alfalfa_det", -2.5))),
+        ("T5_ablation_ratio_break", mutate("crosscheck_results.json", lambda o: o["forward_model_ensemble"]["sensitivity_ablations"]["summary_ratios"].__setitem__("thresh_lt_1p0_scatter_0p5_over_0p3", 9.9))),
         ("AUDIT_flagged_count", mutate("audit_report.json", lambda o: o.__setitem__("n_flagged", 99))),
         ("AUDIT_hardcoded_bool", mutate("audit_report.json", lambda o: o["checked_by_calculation"][0].__setitem__("verified", True))),
+        ("AUDIT_samuel_reflagged", mutate("audit_report.json", lambda o: o["modeling_sensitivity_notes"][1].__setitem__("status", "flagged"))),
+        ("AUDIT_manual_disc_count", mutate("audit_report.json", lambda o: o.__setitem__("n_textual_discrepancies_manual_reading", 9))),
     ]
     if check_manifest:
         def tamper_sha(mdir: str) -> None:

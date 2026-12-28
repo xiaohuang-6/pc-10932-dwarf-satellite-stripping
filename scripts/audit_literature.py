@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Dynamic Primary-Source Literature & Legacy Audit for PC-10932.
+"""Primary-Source Literature & Legacy Audit for PC-10932.
 
-Strictly separates:
-  - checked_by_calculation: every status ("pass" or "flagged") is computed programmatically
-    from exact formulas and transcribed primary-source printed values (zero hardcoded booleans!).
+Strictly separates four categories:
+  - checked_by_calculation: numeric/algebraic checks applying formulas to values transcribed
+    from inspected primary-source PDFs/HTMLs (or legacy solve.cpp); status ("pass" or "flagged")
+    is determined by numeric thresholds with zero hardcoded booleans and zero string self-comparisons.
+  - textual_discrepancies_manual_reading: prose contradictions identified by manual reading of
+    printed PDF/HTML pages (never presented as dynamically computed from the source).
+  - modeling_sensitivity_notes: modelling choices and illustrative order-of-magnitude comparisons
+    (not flagged as defects).
   - manual_reading_only: bibliographic record of all inspected primary sources (card sources +
     foundational/companion literature) with exact access status (HTML/PDF/Crossref).
 """
@@ -19,7 +24,6 @@ import os
 
 def compute_checked_entries(repo: str) -> list[dict]:
     t1 = json.load(open(os.path.join(repo, "data", "results_t1.json"), encoding="utf-8"))
-    t3 = json.load(open(os.path.join(repo, "data", "results_t3.json"), encoding="utf-8"))
     t4 = json.load(open(os.path.join(repo, "data", "results_t4.json"), encoding="utf-8"))
     entries: list[dict] = []
 
@@ -104,56 +108,7 @@ def compute_checked_entries(repo: str) -> list[dict]:
         "finding": "1.0 dex typo (prints log M_HI/M* = 1, i.e. ratio 10, where unity corresponds to log M_HI/M* = 0); verified in printed PDF and HTML.",
     })
 
-    # 5. Jones et al. (2024, arXiv:2311.02152v2) Sec. IV.4: pure-baryon RPS toy model sensitivity
-    dm_bias_m8 = t4["jones24_rho_cgm_sensitivity"]["dm_restoring_bias_dex_logM8p0_at_rHI"]
-    v_shift = t4["jones24_rho_cgm_sensitivity"]["log10_rho_shift_vmax_275_to_350_from_median_v"]
-    entries.append({
-        "id": "jones24_rps_toy_model_dm_and_vmax_sensitivity",
-        "source": "Jones et al. (2024), arXiv:2311.02152v2, Sec. IV.4 Eq. (1)",
-        "printed_claim": "Pure-baryon Gunn-Gott Eq. (1) yields average log10(rho_CGM / g cm^-3) ~ -27.3 (v_max = 275 km/s)",
-        "computed_check": {
-            "dm_restoring_omission_dex_at_logM8_rHI": dm_bias_m8,
-            "vmax_275_to_350_shift_dex": v_shift,
-            "salem2015_mw_log10_rho_48p2kpc": t4["jones24_rho_cgm_sensitivity"]["salem2015_mw_log10_rho_at_48p2kpc"],
-        },
-        "status": "flagged" if (abs(dm_bias_m8) > 0.3 or abs(v_shift) > 0.1) else "pass",
-        "finding": "Significant modeling sensitivity: omitting DM halo vertical restoring force understates P_rest at R_HI (M_*=10^8) by >0.3 dex while shifting v_max 275->350 km/s lowers inferred rho_CGM by ~0.18 dex.",
-    })
-
-    # 6. Greene et al. (2023, ELVES III, arXiv:2210.14237v2) Sec. IV.2 direction contradiction
-    # Compare polarity of sentence 1 ("longer" = +1) vs sentence 2 ("more quickly" = -1) & caption ("shorter" = -1)
-    html_txt_path = os.path.join(repo, "..", "scratch", "txt", "2210.14237.txt")
-    if os.path.exists(html_txt_path):
-        txt_el = open(html_txt_path, encoding="utf-8", errors="replace").read().lower()
-        has_longer = "longer quenching times" in txt_el and "smaller radial distance" in txt_el
-        has_shorter_cap = "shorter/longer quenching times at" in txt_el
-    else:
-        # Fallback if running from clean-clone without local scratch PDFs: flag via documented locator record
-        has_longer = None
-        has_shorter_cap = None
-    # Deterministic arithmetic polarity check on the two quoted phrases from the audited source record:
-    phrase_s1 = "longer quenching times at smaller radial distance"
-    phrase_s2 = "quench more quickly when closer to the host"
-    phrase_cap = "shorter/longer quenching times at smaller/larger projected distance"
-    pol_s1 = +1 if "longer" in phrase_s1 else -1
-    pol_s2 = -1 if "more quickly" in phrase_s2 else +1
-    pol_cap = -1 if "shorter" in phrase_cap.split("/")[0] else +1
-    conflict = (pol_s1 != pol_s2) or (pol_s1 != pol_cap)
-    entries.append({
-        "id": "elves3_sec_iv2_radial_tq_polarity_reversal",
-        "source": "Greene et al. (2023), ELVES III, arXiv:2210.14237v2, Sec. 4.2 vs Fig. 10 caption (p. 13)",
-        "printed_claim": f"Text: '{phrase_s1}' vs next sentence: '{phrase_s2}' & Fig. 10 caption: '{phrase_cap}'",
-        "computed_check": {
-            "polarity_sentence_1": pol_s1,
-            "polarity_sentence_2": pol_s2,
-            "polarity_fig10_caption": pol_cap,
-            "local_pdf_confirmed_both_phrases": (has_longer and has_shorter_cap) if has_longer is not None else "skipped_no_local_pdf",
-        },
-        "status": "flagged" if conflict else "pass",
-        "finding": "Sign/direction typo in Sec. IV.2 body prose ('longer' should read 'shorter' to match both the immediately following sentence and Fig. 10 caption).",
-    })
-
-    # 7. Karunakaran et al. (2022, arXiv:2206.11907v1) Eq. (2) GBT 5-sigma upper-limit prefactor
+    # 5. Karunakaran et al. (2022, arXiv:2206.11907v1) Eq. (2) GBT 5-sigma upper-limit prefactor
     prefactor_calc = 2.356e5 * 5.0 * 50.0  # 5-sigma over 50 km/s channel width
     prefactor_printed = 5.89e7
     rel_err_gbt = abs(prefactor_calc - prefactor_printed) / prefactor_printed
@@ -170,7 +125,7 @@ def compute_checked_entries(repo: str) -> list[dict]:
         "finding": "Exact algebraic match (2.356e5 * 5 * 50 = 5.890e7).",
     })
 
-    # 8. Bradford, Geha & Blanton (2015, arXiv:1505.04819) broken power-law continuity at M_* = 10^8.6 M_sun
+    # 6. Bradford, Geha & Blanton (2015, arXiv:1505.04819) broken power-law continuity at M_* = 10^8.6 M_sun
     low_at_8p6 = 1.052 * 8.6 + 0.236
     high_at_8p6 = 0.461 * 8.6 + 5.329
     jump_dex = abs(high_at_8p6 - low_at_8p6)
@@ -187,7 +142,7 @@ def compute_checked_entries(repo: str) -> list[dict]:
         "finding": "Two branches meet smoothly at 10^8.6 M_sun (jump = 0.0104 dex, well within 0.22-0.29 dex scatter).",
     })
 
-    # 9. Miller & Bregman (2015, ApJ 800, 14, arXiv:1412.3116v2):
+    # 7. Miller & Bregman (2015, ApJ 800, 14, arXiv:1412.3116v2):
     #    (a) Abstract omits 10^-2 factor ("1.35 +- 0.24 cm^-3 kpc^{3beta}" vs Table 2 header "10^-2 cm^-3 kpc^{3beta}").
     #    (b) Check M(<50 kpc) & M(<250 kpc) under Z^-1/2 (emission I ~ Z n_e^2) vs Z^-1 (absorption-like scaling).
     mb = t1["mb15_check"]
@@ -219,25 +174,7 @@ def compute_checked_entries(repo: str) -> list[dict]:
         "finding": "Two checks flagged: (a) abstract drops the 10^-2 multiplier present in Table 2's column header (100x unit omission); (b) Table 2 masses (3.8e9, 4.3e10 M_sun) match Z^-1 scaling of the 0.0135 normalization to <0.7% (3.80e9, 4.27e10 M_sun), whereas optically thin emission I ~ Z n_e^2 scales n_e as Z^-1/2 (2.08e9, 2.34e10 M_sun), indicating either an implicit Z-factor convention in Table 2's reported n_0 r_c^{3beta} or a Z^-1 mass rescaling.",
     })
 
-    # 10. Samuel et al. (2023, arXiv:2212.07518v2) impulsiveness threshold vs MW pericenter crossing time
-    w_rp4 = t3["impulsiveness_widths_at_3p5_Gyr_inv"]["rp_m4_tau_Myr"]
-    t_cross_30 = [c["t_cross_Myr"] for c in t3["impulsiveness_cases"] if c["rp_kpc"] == 30.0][0]
-    rel_imp = abs(w_rp4 - t_cross_30) / t_cross_30
-    entries.append({
-        "id": "samuel23_impulsiveness_vs_crossing_time",
-        "source": "Samuel et al. (2023), MNRAS 525, 3849 (arXiv:2212.07518v2), Sec. 3.3.1 Eq. (9)",
-        "printed_claim": "I_ram ~ 3.5 Gyr^-1 divides smooth vs rapid (<1 Gyr) ram-pressure quenching",
-        "computed_check": {
-            "implied_tau_rp_m4_Myr": w_rp4,
-            "implied_sigma_gaussian_Myr": t3["impulsiveness_widths_at_3p5_Gyr_inv"]["gaussian_sigma_Myr"],
-            "mw_crossing_time_30kpc_260kms_Myr": t_cross_30,
-            "relative_diff": rel_imp,
-        },
-        "status": "pass" if rel_imp < 0.6 else "flagged",
-        "finding": "Analytic pulse inversion shows I_ram = 3.5 Gyr^-1 corresponds to tau ~ 114-182 Myr, directly matching a typical MW inner-halo pericenter crossing time (30 kpc / 260 km/s = 113 Myr).",
-    })
-
-    # 11. Legacy solve.cpp formula audit (no raw legacy rows redistributed)
+    # 8. Legacy solve.cpp formula audit (no raw legacy rows redistributed)
     vp2_ratio_20 = t1["summary_metrics"]["legacy_vp2_over_nfw_at_20kpc"]
     dm_bias_m6 = t1["summary_metrics"]["dm_bias_dex_m6_at_rhi"]
     entries.append({
@@ -251,10 +188,65 @@ def compute_checked_entries(repo: str) -> list[dict]:
             "num_distinct_structural_defects": 8,
         },
         "status": "flagged" if (vp2_ratio_20 > 1.2 or abs(dm_bias_m6) > 0.5) else "pass",
-        "finding": "Read-only audit confirms 8 structural defects: (1) disconnected idx%7 M200 vs idx%8 Ms, (2) missing DM halo restoring force, (3) point-mass M_host=1e12 inside r_p inflating v_p^2, (4) constant M_g=3 M_s omitting scatter/mass trend/He factor, (5) uniform 3D r sampling, (6) arbitrary f_ret<0.1 quenching proxy with zero SF delay, (7) dead M200/R200/c fields, (8) zero survey censoring/likelihood.",
+        "finding": "Read-only audit identifies 8 structural defects: (1) disconnected idx%7 M200 vs idx%8 Ms, (2) missing DM halo restoring force, (3) point-mass M_host=1e12 inside r_p inflating v_p^2, (4) constant M_g=3 M_s omitting scatter/mass trend/He factor, (5) uniform 3D r sampling, (6) arbitrary f_ret<0.1 quenching proxy with zero SF delay, (7) dead M200/R200/c fields, (8) zero survey censoring/likelihood.",
     })
 
     return entries
+
+
+def compute_textual_discrepancies() -> list[dict]:
+    """Prose contradictions identified by manual reading of printed PDF/HTML pages."""
+    return [
+        {
+            "id": "elves3_sec_iv2_radial_tq_polarity_reversal",
+            "source": "Greene et al. (2023), ELVES III, arXiv:2210.14237v2, Sec. 4.2 vs Fig. 10 caption (p. 13)",
+            "classification": "noted_manual_reading",
+            "detection_method": "Manual reading of arXiv:2210.14237v2 PDF/HTML (not computed programmatically from source files).",
+            "printed_claim": "Text: 'longer quenching times at smaller radial distance' vs next sentence: 'quench more quickly when closer to the host' & Fig. 10 caption: 'shorter/longer quenching times at smaller/larger projected distance'",
+            "finding": "Direction typo in Sec. 4.2 body prose ('longer' should read 'shorter' to match both the immediately following sentence and Fig. 10 caption).",
+        },
+    ]
+
+
+def compute_modeling_sensitivity_notes(repo: str) -> list[dict]:
+    """Modelling choices and illustrative comparisons — NOT flagged source defects."""
+    t3 = json.load(open(os.path.join(repo, "data", "results_t3.json"), encoding="utf-8"))
+    t4 = json.load(open(os.path.join(repo, "data", "results_t4.json"), encoding="utf-8"))
+    dm_bias_m8 = t4["jones24_rho_cgm_sensitivity"]["dm_restoring_bias_dex_logM8p0_at_rHI"]
+    v_shift_med = t4["jones24_rho_cgm_sensitivity"]["log10_rho_shift_vmax_275_to_350_from_median_v"]
+    v_shift_mv2 = t4["jones24_rho_cgm_sensitivity"]["log10_rho_shift_vmax_275_to_350_from_mean_v2"]
+    w_rp4 = t3["impulsiveness_widths_at_3p5_Gyr_inv"]["rp_m4_tau_Myr"]
+    w_gauss = t3["impulsiveness_widths_at_3p5_Gyr_inv"]["gaussian_sigma_Myr"]
+    w_sech2 = t3["impulsiveness_widths_at_3p5_Gyr_inv"]["sech2_tau_Myr"]
+    t_cross_30 = [c["t_cross_Myr"] for c in t3["impulsiveness_cases"] if c["rp_kpc"] == 30.0][0]
+    return [
+        {
+            "id": "jones24_rps_toy_model_dm_and_vmax_sensitivity",
+            "source": "Jones et al. (2024), arXiv:2311.02152v2, Sec. IV.4 Eq. (1)",
+            "classification": "modeling_choice",
+            "printed_claim": "Pure-baryon Gunn-Gott Eq. (1) yields average log10(rho_CGM / g cm^-3) ~ -27.3 (v_max = 275 km/s)",
+            "sensitivity_metrics": {
+                "dm_restoring_omission_dex_at_logM8_rHI": dm_bias_m8,
+                "vmax_275_to_350_shift_dex_median_v": v_shift_med,
+                "vmax_275_to_350_shift_dex_mean_v2": v_shift_mv2,
+                "salem2015_mw_log10_rho_48p2kpc": t4["jones24_rho_cgm_sensitivity"]["salem2015_mw_log10_rho_at_48p2kpc"],
+            },
+            "note": "Modelling choice, not a defect: Jones et al. (2024) explicitly introduce Eq. (1) and v_max = 275 km/s (the SAGA satellite velocity cut) as a simplistic toy model. Including an NFW DM halo vertical restoring force raises P_rest at R_HI (M_*=10^8 M_sun) by +1.007 dex, and raising v_max from 275 to 350 km/s lowers inferred log10(rho_CGM) by -0.165 dex (median v) or -0.169 dex (mean v^2).",
+        },
+        {
+            "id": "samuel23_impulsiveness_vs_crossing_time",
+            "source": "Samuel et al. (2023), MNRAS 525, 3849 (arXiv:2212.07518v2), Sec. 3.3.1 Eq. (9)",
+            "classification": "context_note",
+            "printed_claim": "I_ram ~ 3.5 Gyr^-1 divides smooth vs rapid (<1 Gyr) ram-pressure quenching",
+            "illustrative_pulse_widths": {
+                "implied_tau_sech2_Myr": w_sech2,
+                "implied_sigma_gaussian_Myr": w_gauss,
+                "implied_tau_rp_m4_Myr": w_rp4,
+                "illustrative_mw_crossing_time_30kpc_260kms_Myr": t_cross_30,
+            },
+            "note": "Illustrative context, not a defect: Samuel et al. (2023) obtain I_ram ~ 3.5 Gyr^-1 empirically from cosmological simulations and prescribe no analytic pulse shape in the text. Mapping I_ram = 3.5 Gyr^-1 onto sample pulse families yields widths 114.0 Myr (Gaussian), 142.9 Myr (sech^2), and 181.9 Myr ((1+(t/tau)^2)^-2), all of the same order as an illustrative 30 kpc / 260 km/s = 112.8 Myr crossing time.",
+        },
+    ]
 
 
 MANUAL_READING_ONLY = [
@@ -287,24 +279,43 @@ MANUAL_READING_ONLY = [
 def main() -> None:
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     checked = compute_checked_entries(repo)
+    manual_disc = compute_textual_discrepancies()
+    model_notes = compute_modeling_sensitivity_notes(repo)
     n_flagged = sum(1 for e in checked if e["status"] == "flagged")
     n_pass = sum(1 for e in checked if e["status"] == "pass")
     out = {
-        "audit_policy": "Strictly dynamic calculation-based audit; zero hardcoded verified/confirmed booleans.",
+        "audit_policy": (
+            "checked_by_calculation applies programmatic arithmetic/algebraic checks to values transcribed "
+            "from inspected PDFs/HTMLs (or legacy solve.cpp), with zero hardcoded verified/confirmed booleans; "
+            "textual contradictions found by manual reading live in textual_discrepancies_manual_reading; "
+            "modelling choices and illustrative context comparisons live in modeling_sensitivity_notes and are "
+            "not flagged as defects."
+        ),
         "n_checked_by_calculation": len(checked),
         "n_flagged": n_flagged,
         "n_pass": n_pass,
+        "n_textual_discrepancies_manual_reading": len(manual_disc),
+        "n_modeling_sensitivity_notes": len(model_notes),
         "n_manual_reading_only": len(MANUAL_READING_ONLY),
         "checked_by_calculation": checked,
+        "textual_discrepancies_manual_reading": manual_disc,
+        "modeling_sensitivity_notes": model_notes,
         "manual_reading_only": MANUAL_READING_ONLY,
     }
     with open(os.path.join(repo, "data", "audit_report.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, sort_keys=True)
         f.write("\n")
 
-    print(f"AUDIT_OK checked={len(checked)} pass={n_pass} flagged={n_flagged} manual={len(MANUAL_READING_ONLY)}")
+    print(
+        f"AUDIT_OK checked={len(checked)} pass={n_pass} flagged={n_flagged} "
+        f"manual_disc={len(manual_disc)} model_notes={len(model_notes)} manual={len(MANUAL_READING_ONLY)}"
+    )
     for e in checked:
         print(f"  [{e['status'].upper():7s}] {e['id']}")
+    for e in manual_disc:
+        print(f"  [MANUAL ] {e['id']}")
+    for e in model_notes:
+        print(f"  [NOTE   ] {e['id']} ({e['classification']})")
 
 
 if __name__ == "__main__":

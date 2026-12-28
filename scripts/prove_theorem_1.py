@@ -341,8 +341,9 @@ def dm_omission_table() -> list[dict]:
 def host_nfw_pericenter_table() -> list[dict]:
     """Compare exact host NFW pericentric velocity & ram pressure against legacy point-mass 1.5 G M_host / r_p.
     Host: M_200c = 10^12 M_sun, c_200 = 10, apocenter r_a = 200 kpc.
-    CGM: Miller & Bregman (2015) O VIII beta-model: beta = 0.50, n_0 r_c^{3 beta} = 1.35 cm^-3 kpc^{1.5}
-    (taking r_c = 1 kpc gives n(r) = 1.35 (1 + r^2)^(-0.75) cm^-3; check n(48.2 kpc) vs Salem+15 1.1e-4!).
+    CGM: Miller & Bregman (2015) O VIII beta-model (Table 2): beta = 0.50,
+    n_0 r_c^{3 beta} = 1.35e-2 cm^-3 kpc^{1.5} (abstract omits 10^-2), rescaled by Z^-1/2 at Z = 0.3 Z_sun
+    (r_c = 1 kpc gives n_e(r) = (0.0135 / sqrt(0.3)) (1 + r^2)^(-0.75) cm^-3).
     """
     m_host = arb("1e12")
     c_host = arb("10.0")

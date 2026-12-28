@@ -7,13 +7,19 @@
 //   3. Left-censored Tobit MLE on data/jones2024_table2.json (23 detections, 22 upper limits)
 //   4. Abel 3D-to-2D projection integral via singularity-removing r = Rp cosh(t) quadrature (Theorem 3)
 //   5. Symplectic Velocity-Verlet NFW orbits + impulsive ram-pressure metrics (Theorem 5)
-//   6. Deterministic 4096-satellite SHMR + Bradford+15 + NFW/MB15 forward model comparing:
-//        - baryons_only_no_scatter   (legacy-style omission of DM + gas scatter)
-//        - dm_no_scatter             (DM restoring force ON, sigma_0 = 0)
-//        - dm_with_scatter_0p3       (DM ON, Bradford+15 sigma_0 ~ 0.30 dex)
-//        - dm_with_scatter_0p5       (DM ON, elevated sigma_0 = 0.50 dex)
-//        - dm_scatter_0p3_plus_0p5dex_boost (simulating +0.5 dex stronger CGM stripping!)
-//      measuring exact ALFALFA-censored (0.3 Jy km/s at D=32 Mpc) detection bias vs true gas content!
+//   6. Deterministic 4096-satellite toy forward-model ensemble (seed 109320261228ULL):
+//        - SHMR + Dutton-Maccio NFW DM halo + Bradford+15 pre-infall M_HI (scatter sigma_0)
+//        - Bradford+15 r_eff & Wang+16 R_HI; log-uniform r_p in [15,160] kpc, r_a in [r_p+40,300] kpc
+//        - MB15 beta=0.50 CGM (scaled by 10^{cgm_boost_dex}) and inclination max(0.2, cos^2 theta)
+//        - 80-point radial Gunn-Gott stripping -> M_HI,post = M_HI,0 * f_ret
+//        - Independent post-pericenter depletion: M_HI,final = M_HI,post * exp(-t_since / 2.5 Gyr),
+//          t_since ~ U(0.3, 4.0) Gyr; floor max(M_HI,final, 1e-4 M_*) for mean log10(M_HI/M_*)
+//        - Baseline quenching criterion: M_HI,final / M_* < 0.15; ALFALFA limit 0.3 Jy km/s at 32 Mpc
+//      Baseline modes (baryons_only_no_scatter, dm_no_scatter, dm_scatter_0p3, dm_scatter_0p5,
+//      dm_scatter_0p3_cgm_plus_0p5dex) plus paired-satellite sensitivity ablations:
+//        - no_rps_depletion_only (RPS switched off, keeping exp(-t_since / 2.5 Gyr))
+//        - no_depletion_rps_only (depletion switched off, pure single-pericenter RPS)
+//        - threshold_mhi_over_mstar_lt_1 (alternative quenching threshold M_HI,final / M_* < 1.0)
 
 #include <cmath>
 #include <cstdint>
@@ -317,7 +323,14 @@ struct ModeStats {
     double det_frac = 0.0;
 };
 
-ModeStats run_ensemble(bool include_dm, double sigma0_dex, double cgm_boost_dex, int n_sat) {
+ModeStats run_ensemble_cfg(
+    bool include_rps,
+    bool include_dm,
+    bool include_depletion,
+    double sigma0_dex,
+    double cgm_boost_dex,
+    double q_thresh,
+    int n_sat) {
     SplitMix64 rng(109320261228ULL);
     const double m_host = 1.0e12;
     const double c_host = 10.0;
@@ -364,43 +377,47 @@ ModeStats run_ensemble(bool include_dm, double sigma0_dex, double cgm_boost_dex,
         double rp = 15.0 * std::pow(160.0 / 15.0, rng.uniform());
         double ra = rp + 40.0 + (300.0 - (rp + 40.0)) * rng.uniform();
         double vp2 = 2.0 * (phi_h(ra) - phi_h(rp)) / (1.0 - (rp / ra) * (rp / ra));
-        // Random inclination factor (isotropic 3D normal momentum flux average: cos^2 theta, floor 0.2 for face-on edge effects)
+        // Random inclination factor (cos^2 theta, floor 0.2)
         double cth = rng.uniform();
         double p_ram_cgs = rho_mb(rp) * vp2 * (kKmCm * kKmCm) * std::max(0.2, cth * cth);
 
-        // Present 3D radius sampled inversely proportional to radial velocity proxy + isotropic projection
+        // Present 3D radius sampled independently of t_since + isotropic projection
         double r3d = rp + (ra - rp) * std::sin(0.5 * kPi * rng.uniform());
         double d_proj = r3d * std::sqrt(1.0 - std::pow(rng.uniform(), 2.0));
 
-        // Find stripping radius r_s on radial grid [0.02, 4.0] * r_hi where P_rest(r) >= P_ram
-        double r_strip = 0.0;
-        const int nr = 80;
-        for (int j = nr; j >= 1; --j) {
-            double rad = r_hi * 4.0 * static_cast<double>(j) / nr;
-            double sig_s = mstar / (2.0 * kPi * rs_star * rs_star) * std::exp(-rad / rs_star);
-            double sig_g = mgas0 / (2.0 * kPi * rg * rg) * std::exp(-rad / rg);
-            double p_rest = 2.0 * kPi * kG * (sig_s + sig_g) * sig_g * kPConv;
-            if (include_dm) {
-                double u = rad / rs_dm;
-                double gz = kG * ms_dm / (rs_dm * rs_dm) * nfw_gz_max_norm(u);
-                p_rest += sig_g * gz * kPConv;
+        // Find stripping radius r_s on radial grid [0.05, 4.0] * r_hi where P_rest(r) >= P_ram
+        double f_ret = 1.0;
+        if (include_rps) {
+            double r_strip = 0.0;
+            const int nr = 80;
+            for (int j = nr; j >= 1; --j) {
+                double rad = r_hi * 4.0 * static_cast<double>(j) / nr;
+                double sig_s = mstar / (2.0 * kPi * rs_star * rs_star) * std::exp(-rad / rs_star);
+                double sig_g = mgas0 / (2.0 * kPi * rg * rg) * std::exp(-rad / rg);
+                double p_rest = 2.0 * kPi * kG * (sig_s + sig_g) * sig_g * kPConv;
+                if (include_dm) {
+                    double u = rad / rs_dm;
+                    double gz = kG * ms_dm / (rs_dm * rs_dm) * nfw_gz_max_norm(u);
+                    p_rest += sig_g * gz * kPConv;
+                }
+                if (p_rest >= p_ram_cgs) {
+                    r_strip = rad;
+                    break;
+                }
             }
-            if (p_rest >= p_ram_cgs) {
-                r_strip = rad;
-                break;
-            }
+            double z = r_strip / rg;
+            f_ret = 1.0 - std::exp(-z) * (1.0 + z);
         }
-        double z = r_strip / rg;
-        double f_ret = 1.0 - std::exp(-z) * (1.0 + z);
-        // Apply modest floor (1e-4) before log10 representing unresolved dense cores / floor
+        // Apply modest floor (1e-4 M_*) before log10 representing unresolved dense cores / floor
         double mhi_post = mhi0 * f_ret;
         double log_fg = std::log10(std::max(mhi_post, 1e-4 * mstar) / mstar);
 
         // Post-pericenter depletion time proxy t_since ~ U(0.3, 4.0) Gyr, tau_dep = 2.5 Gyr
+        // Always consume rng.uniform() so paired-satellite RNG stream is identical across ablations.
         double t_since = 0.3 + 3.7 * rng.uniform();
-        double mhi_final = mhi_post * std::exp(-t_since / 2.5);
+        double mhi_final = include_depletion ? (mhi_post * std::exp(-t_since / 2.5)) : mhi_post;
         double log_fg_final = std::log10(std::max(mhi_final, 1e-4 * mstar) / mstar);
-        bool quenched = (mhi_final / mstar < 0.15);
+        bool quenched = (mhi_final / mstar < q_thresh);
 
         sum_fg_all += log_fg_final;
         if (mhi_final >= mhi_lim) {
@@ -422,6 +439,10 @@ ModeStats run_ensemble(bool include_dm, double sigma0_dex, double cgm_boost_dex,
     st.mean_log_fg_det = n_det > 0 ? sum_fg_det / n_det : 0.0;
     st.det_frac = static_cast<double>(n_det) / n_sat;
     return st;
+}
+
+ModeStats run_ensemble(bool include_dm, double sigma0_dex, double cgm_boost_dex, int n_sat) {
+    return run_ensemble_cfg(true, include_dm, true, sigma0_dex, cgm_boost_dex, 0.15, n_sat);
 }
 
 }  // namespace
@@ -458,6 +479,45 @@ int main(int argc, char** argv) {
         {"dm_scatter_0p5", run_ensemble(true, 0.50, 0.0, n_ens)},
         {"dm_scatter_0p3_cgm_plus_0p5dex", run_ensemble(true, 0.30, 0.50, n_ens)},
     };
+    const std::vector<std::pair<std::string, ModeStats>> no_rps = {
+        {"sigma_0p0", run_ensemble_cfg(false, true, true, 0.0, 0.0, 0.15, n_ens)},
+        {"sigma_0p3", run_ensemble_cfg(false, true, true, 0.30, 0.0, 0.15, n_ens)},
+        {"sigma_0p5", run_ensemble_cfg(false, true, true, 0.50, 0.0, 0.15, n_ens)},
+    };
+    const std::vector<std::pair<std::string, ModeStats>> no_dep = {
+        {"baryons_only_no_scatter", run_ensemble_cfg(true, false, false, 0.0, 0.0, 0.15, n_ens)},
+        {"dm_no_scatter", run_ensemble_cfg(true, true, false, 0.0, 0.0, 0.15, n_ens)},
+        {"dm_scatter_0p3", run_ensemble_cfg(true, true, false, 0.30, 0.0, 0.15, n_ens)},
+        {"dm_scatter_0p5", run_ensemble_cfg(true, true, false, 0.50, 0.0, 0.15, n_ens)},
+        {"dm_scatter_0p3_cgm_plus_0p5dex", run_ensemble_cfg(true, true, false, 0.30, 0.50, 0.15, n_ens)},
+    };
+    const std::vector<std::pair<std::string, ModeStats>> thr_1 = {
+        {"baryons_only_no_scatter", run_ensemble_cfg(true, false, true, 0.0, 0.0, 1.0, n_ens)},
+        {"dm_no_scatter", run_ensemble_cfg(true, true, true, 0.0, 0.0, 1.0, n_ens)},
+        {"dm_scatter_0p3", run_ensemble_cfg(true, true, true, 0.30, 0.0, 1.0, n_ens)},
+        {"dm_scatter_0p5", run_ensemble_cfg(true, true, true, 0.50, 0.0, 1.0, n_ens)},
+        {"dm_scatter_0p3_cgm_plus_0p5dex", run_ensemble_cfg(true, true, true, 0.30, 0.50, 1.0, n_ens)},
+    };
+
+    auto write_mode_map = [](std::ofstream& os, const std::vector<std::pair<std::string, ModeStats>>& vec, const std::string& ind) {
+        for (size_t i = 0; i < vec.size(); ++i) {
+            const auto& [name, st] = vec[i];
+            os << ind << "\"" << name << "\": {\n";
+            os << ind << "  \"alfalfa_det_frac\": " << st.det_frac << ",\n";
+            os << ind << "  \"f_q_inner_100kpc\": " << st.f_q_inner << ",\n";
+            os << ind << "  \"f_q_outer_ge100kpc\": " << st.f_q_outer << ",\n";
+            os << ind << "  \"f_q_true\": " << st.f_q_true << ",\n";
+            os << ind << "  \"mean_log_fg_alfalfa_det\": " << st.mean_log_fg_det << ",\n";
+            os << ind << "  \"mean_log_fg_all\": " << st.mean_log_fg_all << ",\n";
+            os << ind << "  \"n_sat\": " << st.n_sat << "\n";
+            os << ind << "}" << (i + 1 < vec.size() ? "," : "") << "\n";
+        }
+    };
+
+    const double base_sc_ratio = modes[3].second.f_q_true / modes[2].second.f_q_true;
+    const double base_cgm_ratio = modes[4].second.f_q_true / modes[2].second.f_q_true;
+    const double t1_sc_ratio = thr_1[3].second.f_q_true / thr_1[2].second.f_q_true;
+    const double t1_cgm_ratio = thr_1[4].second.f_q_true / thr_1[2].second.f_q_true;
 
     std::ofstream out(argv[2]);
     if (!out) {
@@ -472,19 +532,43 @@ int main(int argc, char** argv) {
     out << "  },\n";
     out << "  \"forward_model_ensemble\": {\n";
     out << "    \"alfalfa_limit_msun_at_32mpc\": " << (2.356e5 * 32.0 * 32.0 * 0.3) << ",\n";
+    out << "    \"model_parameters\": {\n";
+    out << "      \"alfalfa_distance_mpc\": 32.0,\n";
+    out << "      \"alfalfa_flux_limit_jy_kms\": 0.3,\n";
+    out << "      \"baseline_quench_threshold_mhi_over_mstar\": 0.15,\n";
+    out << "      \"depletion_factor_formula\": \"exp(-t_since / 2.5 Gyr)\",\n";
+    out << "      \"depletion_tau_gyr\": 2.5,\n";
+    out << "      \"inclination_cos2_floor\": 0.2,\n";
+    out << "      \"log_fg_floor_mstar_frac\": 0.0001,\n";
+    out << "      \"log_mstar_range\": [6.5, 9.0],\n";
+    out << "      \"n_mass_bins\": 128,\n";
+    out << "      \"n_sat\": " << n_ens << ",\n";
+    out << "      \"n_strip_grid\": 80,\n";
+    out << "      \"ra_range_formula\": \"[rp + 40, 300] kpc uniform\",\n";
+    out << "      \"rng_seed\": \"109320261228ULL\",\n";
+    out << "      \"rp_range_kpc\": [15.0, 160.0],\n";
+    out << "      \"strip_grid_rhi_range\": [0.05, 4.0],\n";
+    out << "      \"t_since_range_gyr\": [0.3, 4.0]\n";
+    out << "    },\n";
     out << "    \"modes\": {\n";
-    for (size_t i = 0; i < modes.size(); ++i) {
-        const auto& [name, st] = modes[i];
-        out << "      \"" << name << "\": {\n";
-        out << "        \"alfalfa_det_frac\": " << st.det_frac << ",\n";
-        out << "        \"f_q_inner_100kpc\": " << st.f_q_inner << ",\n";
-        out << "        \"f_q_outer_ge100kpc\": " << st.f_q_outer << ",\n";
-        out << "        \"f_q_true\": " << st.f_q_true << ",\n";
-        out << "        \"mean_log_fg_alfalfa_det\": " << st.mean_log_fg_det << ",\n";
-        out << "        \"mean_log_fg_all\": " << st.mean_log_fg_all << ",\n";
-        out << "        \"n_sat\": " << st.n_sat << "\n";
-        out << "      }" << (i + 1 < modes.size() ? "," : "") << "\n";
-    }
+    write_mode_map(out, modes, "      ");
+    out << "    },\n";
+    out << "    \"sensitivity_ablations\": {\n";
+    out << "      \"no_depletion_rps_only\": {\n";
+    write_mode_map(out, no_dep, "        ");
+    out << "      },\n";
+    out << "      \"no_rps_depletion_only\": {\n";
+    write_mode_map(out, no_rps, "        ");
+    out << "      },\n";
+    out << "      \"summary_ratios\": {\n";
+    out << "        \"baseline_lt_0p15_cgm_plus_0p5_over_0p3\": " << base_cgm_ratio << ",\n";
+    out << "        \"baseline_lt_0p15_scatter_0p5_over_0p3\": " << base_sc_ratio << ",\n";
+    out << "        \"thresh_lt_1p0_cgm_plus_0p5_over_0p3\": " << t1_cgm_ratio << ",\n";
+    out << "        \"thresh_lt_1p0_scatter_0p5_over_0p3\": " << t1_sc_ratio << "\n";
+    out << "      },\n";
+    out << "      \"threshold_mhi_over_mstar_lt_1\": {\n";
+    write_mode_map(out, thr_1, "        ");
+    out << "      }\n";
     out << "    }\n";
     out << "  },\n";
     out << "  \"jones2024_tobit_radial\": {\n";

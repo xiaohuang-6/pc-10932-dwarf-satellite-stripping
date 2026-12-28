@@ -4,11 +4,13 @@ Mock-Survey Forward Model (Python Reference + Cross-Check vs Zero-Dep ISO C++17)
 
 Completely replaces the broken legacy synthetic model with:
   - MW-mass NFW host (M_200c = 10^12 M_sun, c_200 = 10)
-  - Miller & Bregman (2015) hot CGM beta-profile (n_e = 1.35 (1+r^2)^{-0.75} cm^-3)
+  - Miller & Bregman (2015) hot CGM beta-profile (n_e = (0.0135 / sqrt(0.3)) (1+r^2)^{-0.75} cm^-3)
   - SHMR-coupled satellites (M_200c(M_*), Dutton-Maccio c_200, Bradford+15 M_HI with scatter)
-  - Symplectic Velocity-Verlet orbit integration (verified |dE/E| < 1e-10, |dL/L| < 1e-13)
-  - Continuous peak ram-pressure stripping (with vs without DM halo restoring force)
-  - Kennicutt-Schmidt depletion + matched Mercado+26 / SAGA / ALFALFA mock observer.
+  - Symplectic Velocity-Verlet orbit integration (verified |dE/E| < 1e-6, |dL/L| < 1e-11)
+  - C++17 toy ensemble combining instantaneous peak ram-pressure stripping (with vs without DM halo
+    restoring force), independent exponential depletion exp(-t_since / 2.5 Gyr) with t_since ~ U(0.3, 4.0) Gyr,
+    baseline M_HI/M* < 0.15 quenching criterion, paired ablations (no RPS, no depletion, M_HI/M* < 1.0),
+    and an ALFALFA-like (0.3 Jy km/s at 32 Mpc) mock detection cut.
 """
 from __future__ import annotations
 
@@ -238,6 +240,20 @@ def main() -> None:
             f"mean_log_fg_all={v['mean_log_fg_all']:+.3f}, mean_log_fg_det_ALFALFA={v['mean_log_fg_alfalfa_det']:+.3f} "
             f"(det_frac={v['alfalfa_det_frac']:.3f})"
         )
+    abl = ens["sensitivity_ablations"]
+    for label in ("no_rps_depletion_only", "no_depletion_rps_only", "threshold_mhi_over_mstar_lt_1"):
+        for k, v in abl[label].items():
+            print(
+                f"  ABLATION[{label}/{k}]: f_q_true={v['f_q_true']:.4f}, "
+                f"mean_log_fg_all={v['mean_log_fg_all']:+.3f}, det_frac={v['alfalfa_det_frac']:.3f}"
+            )
+    sr = abl["summary_ratios"]
+    print(
+        f"  ABLATION_RATIOS: lt0.15(sc={sr['baseline_lt_0p15_scatter_0p5_over_0p3']:.3f}x, "
+        f"cgm={sr['baseline_lt_0p15_cgm_plus_0p5_over_0p3']:.3f}x); "
+        f"lt1.0(sc={sr['thresh_lt_1p0_scatter_0p5_over_0p3']:.3f}x, "
+        f"cgm={sr['thresh_lt_1p0_cgm_plus_0p5_over_0p3']:.3f}x)"
+    )
 
 
 if __name__ == "__main__":

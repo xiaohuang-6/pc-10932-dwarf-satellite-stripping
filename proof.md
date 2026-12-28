@@ -8,7 +8,7 @@ This work delivers a **strictly scoped partial result** for **PC-10932** (*Gas s
 - Single-dish 21 cm surveys at $D = 25\text{–}40\,\mathrm{Mpc}$ (HIPASS, ALFALFA, FASHI) are strongly left-censored, detecting only gas-rich systems at $M_* \lesssim 10^8\,M_\odot$.
 - Published simulations agree qualitatively on the mass-dependent quenched fraction yet diverge in inner radial trends (Mercado et al. 2026: TNG50 declining, FIREbox weak/flat, FIRE-2 paired hosts inverted) and reportedly underpredict SAGA-detected HI gas fractions by $\sim 0.5\,\mathrm{dex}$ (Jones et al. 2024).
 
-This submission contributes **five verified theorems/analyses** (`SymPy 1.14.0`, `python-flint 0.9.0` 80-dps certified Arb enclosures with 120-dps internal root certification, `mpmath 1.4.1`), an **independent zero-dependency ISO C++17 (`-Werror`) cross-check**, a **left-censored Tobit reanalysis of Jones et al. (2024) Table 2 (`CC BY 4.0`)**, and a **dynamic primary-source audit** (plus a read-only mathematical audit of the legacy synthetic `solve.cpp` model without reusing or redistributing any legacy output rows).
+This submission contributes **five verified theorems/analyses** (`SymPy 1.14.0`, `python-flint 0.9.0` 80-dps certified Arb enclosures with 120-dps internal root certification, `mpmath 1.4.1`), an **independent zero-dependency ISO C++17 (`-Werror`) cross-check**, a **left-censored Tobit reanalysis of Jones et al. (2024) Table 2 (`CC BY 4.0`)**, and a **primary-source audit** separating arithmetic/algebraic checks on transcribed printed values from manual-reading prose discrepancies and modelling-sensitivity notes (plus a read-only mathematical audit of the legacy synthetic `solve.cpp` model without reusing or redistributing any legacy output rows).
 
 ---
 
@@ -108,12 +108,12 @@ Verified in `scripts/prove_theorem_3.py` (`data/results_t3.json`).
    - For $n(r) \propto r^{-3}$: $q_{\rm proj}(R_p) = \sqrt{1 - (R_p/r_q)^2}/\sqrt{1 - (R_p/R_v)^2}$ ($0.9459$ at $R_p = 34.2\,\mathrm{kpc}$, $r_q = 100\,\mathrm{kpc}$).
    - Cylindrical projection ($|d_{\rm los}| \le 500\,\mathrm{kpc}$, Mercado et al. 2026 Eq. 6) with illustrative outer background $n_{\rm bg} = 0.25\,n(R_v)$ lowers $q_{\rm proj}(34.2\,\mathrm{kpc})$ further to $0.8279$.
    - Independently matched by singularity-removing $r = R_p \cosh t$ quadrature in ISO C++17 to `2.55e-15`.
-2. **Exact Samuel et al. (2023) impulsiveness inversion.** Defining $I_{\rm ram} = P_{\max} / \int P(t)\,dt$:
-   - $\operatorname{sech}^2(t/\tau)$: $I_{\rm ram} = 1/(2\tau)$ ($\tau = 142.9\,\mathrm{Myr}$ at $I_{\rm ram} = 3.5\,\mathrm{Gyr}^{-1}$).
-   - Gaussian $e^{-t^2/(2\sigma^2)}$: $I_{\rm ram} = 1/(\sqrt{2\pi}\sigma)$ ($\sigma = 114.0\,\mathrm{Myr}$ at $3.5\,\mathrm{Gyr}^{-1}$).
+2. **Illustrative Samuel et al. (2023) impulsiveness pulse-width scaling.** Samuel et al. (2023, Sec. 3.3.1, Eq. 9) obtain $I_{\rm ram} = P_{\max}/\int P(t)\,dt \approx 3.5\,\mathrm{Gyr}^{-1}$ empirically from cosmological simulations and specify **no** analytic pulse shape in the text. For order-of-magnitude illustration only, mapping $I_{\rm ram} = 3.5\,\mathrm{Gyr}^{-1}$ onto four sample pulse families gives:
+   - $\operatorname{sech}^2(t/\tau)$: $I_{\rm ram} = 1/(2\tau)$ ($\tau = 142.9\,\mathrm{Myr}$).
+   - Gaussian $e^{-t^2/(2\sigma^2)}$: $I_{\rm ram} = 1/(\sqrt{2\pi}\sigma)$ ($\sigma = 114.0\,\mathrm{Myr}$).
    - Lorentzian $(1+(t/\tau)^2)^{-1}$: $I_{\rm ram} = 1/(\pi\tau)$ ($\tau = 90.9\,\mathrm{Myr}$).
    - $(1+(t/\tau)^2)^{-2}$ pericenter pulse: $I_{\rm ram} = 2/(\pi\tau)$ ($\tau = 181.9\,\mathrm{Myr}$).
-   The Gaussian width `114.0 Myr` matches a typical MW inner-halo crossing time $30\,\mathrm{kpc}/260\,\mathrm{km\,s^{-1}} = 112.8\,\mathrm{Myr}$.
+   These illustrative widths span `91–182 Myr`, comparable in order of magnitude to a representative MW inner-halo crossing time $30\,\mathrm{kpc}/260\,\mathrm{km\,s^{-1}} = 112.8\,\mathrm{Myr}$.
 3. **ELVES III / SatGen step-function estimator bias.** Under exponential infall $T \sim \mathrm{Exp}(\lambda)$ ($\lambda = 0.20\,\mathrm{Gyr}^{-1}$), random quenching-time scatter $Q \sim \mathcal{N}(t_{q0}, \sigma_q^2)$ produces $\hat{t}_q = t_{q0} - \frac{1}{2}\lambda\sigma_q^2$ (exact truncated-at-0 integral at $t_{q0}=4\,\mathrm{Gyr}, \sigma_q=2\,\mathrm{Gyr}$ gives `3.767 Gyr`), pre-infall quenching $f_{\rm field} = 4/15 = 0.267$ biases $\hat{t}_q$ downward to `2.585 Gyr`, and a $1.5\,\mathrm{Gyr}$ optical color vs $\mathrm{H}\alpha$ lag suppresses $f_q$ by $e^{-\lambda\Delta t} = 0.742$.
 
 ---
@@ -145,25 +145,57 @@ Verified in `scripts/prove_theorem_5.py` and `scripts/crosscheck.cpp` (`g++ -std
    - Jones+24 45-row Tobit MLE: **`2.69e-10`**
    - Theorem 3 Abel projection: **`2.55e-15`**
    - Velocity-Verlet NFW orbits: **`1.32e-15`**
-3. **Deterministic 4096-satellite forward-model ensemble** (`M_* in [10^{6.5}, 10^{9.0}]`, ALFALFA limit `0.3 Jy km/s` at `D = 32 Mpc`, $M_{\rm HI,lim} = 7.24\times 10^7\,M_\odot$):
-   - `baryons_only_no_scatter`: $f_q = 0.0034$, $\langle\log(M_{\rm HI}/M_*)\rangle_{\rm all} = -0.123$ vs detected-only $-0.066$ (`41.7%` detected).
-   - `dm_no_scatter`: $f_q = 0.0000$, all `+0.041` vs detected-only `+0.076` (`48.1%`).
-   - `dm_scatter_0p3`: $f_q = 0.0063$, all `+0.033` vs detected-only **`+0.139`** (**`+0.106 dex` bias**, `47.8%`).
-   - `dm_scatter_0p5`: $f_q = 0.0518$ (**`8.2x` higher than `sigma=0.3`!**), all `+0.026` vs detected-only **`+0.263`** (**`+0.237 dex` bias**, `47.3%`).
-   - `dm_scatter_0p3_cgm_plus_0p5dex`: $f_q = 0.0127$ (`2.0x` higher than baseline CGM), all `-0.033` vs detected-only **`+0.081`** (**`+0.114 dex` bias**, `44.8%`).
+3. **Deterministic 4096-satellite toy forward-model ensemble and sensitivity ablations (`scripts/crosscheck.cpp`).** Every model choice inside `run_ensemble_cfg` (`SplitMix64(109320261228ULL)`, `n_sat = 4096`) is specified as follows:
+   - Stratified stellar mass: `128` bins uniformly spanning $\log_{10}(M_*/M_\odot) \in [6.5, 9.0]$ (`32` satellites per bin).
+   - Pre-infall HI mass: Bradford et al. (2015) broken power law for $M_{\rm gas,0}$, with $M_{\rm HI,0} = (M_{\rm gas,0}/1.4)\times 10^{\sigma_0 Z}$, $Z \sim \mathcal{N}(0, 1)$, and $M_{\rm gas,0}$ in the size relation set to $1.4 M_{\rm HI,0}$ after scatter.
+   - Disk and halo structure: Bradford et al. (2015) stellar $r_{\rm eff}(M_* + M_{\rm gas,0})$ with $R_* = r_{\rm eff}/1.67834699$; Wang et al. (2016) $R_{\rm HI}(M_{\rm HI,0})$ with $R_g = R_{\rm HI}/2.2$; fiducial SHMR $\log M_{200c} = 10.65 + (\log M_* - 8.0)/2.25$ and Dutton–Macciò (2014) $c_{200c}$.
+   - Orbit and ram pressure: log-uniform $r_p \in [15, 160]\,\mathrm{kpc}$, uniform $r_a \in [r_p + 40, 300]\,\mathrm{kpc}$, exact MW NFW host $v_p^2$, Miller & Bregman (2015) $\beta = 0.50$ CGM scaled by $10^{\Delta_{\rm CGM}}$, and inclination factor $\max(0.2, \cos^2\theta)$ with $\cos\theta \sim U(0, 1)$ (including the `0.2` floor).
+   - Present radius: $r_{\rm 3D} = r_p + (r_a - r_p)\sin(\frac{\pi}{2} u_1)$ and isotropic projection $D_{\rm proj} = r_{\rm 3D}\sqrt{1 - u_2^2}$, drawn independently of the depletion time below.
+   - Instantaneous single-pericenter stripping: `80`-point radial grid on $[0.05, 4.0]\,R_{\rm HI}$ (step $0.05\,R_{\rm HI}$), taking the largest grid radius with $P_{\rm rest}(r) \ge P_{\rm ram}$ (with or without NFW $g_{z,\max}(r)$), yielding $M_{\rm HI,post} = M_{\rm HI,0}\,[1 - (1+z)e^{-z}]$ where $z = r_s/R_g$.
+   - **Post-pericenter exponential depletion:** $M_{\rm HI,final} = M_{\rm HI,post}\exp(-t_{\rm since}/2.5\,\mathrm{Gyr})$, with $t_{\rm since} \sim U(0.3, 4.0)\,\mathrm{Gyr}$ drawn independently of orbital phase and radius.
+   - **Quenching criterion and mock survey cut:** a satellite is counted as quenched in the baseline runs when $M_{\rm HI,final}/M_* < 0.15$. The all-satellite mean applies a floor $\max(M_{\rm HI,final}, 10^{-4} M_*)$ before taking $\log_{10}(M_{\rm HI}/M_*)$; the ALFALFA-like detected subset imposes $M_{\rm HI,final} \ge 7.238\times 10^7\,M_\odot$ (`0.3 Jy km/s` at `D = 32 Mpc`, no floor).
 
-These controlled counterfactuals prove two distinct physical lessons directly relevant to PC-10932: (i) smooth single-pericenter Gunn–Gott stripping with full NFW restoring force leaves almost all satellites gas-bearing, confirming the necessity of feedback puffing, clumpy CGM shocks, multiple passages, or group pre-processing; and (ii) increasing pre-infall gas scatter from `0.30` to `0.50 dex` produces a **4x larger** fractional jump in $f_q$ (`8.2x` vs `2.0x`) than raising CGM density by `+0.5 dex`, while simultaneously inducing a `+0.24 dex` ALFALFA detection bias.
+   Paired-satellite ablations (identical `SplitMix64` RNG stream per satellite across every configuration):
+
+   | Mode | Baseline (`RPS + dep`, `<0.15`) $f_q$ | `RPS off` (`dep only`, `<0.15`) $f_q$ | `dep off` (`RPS only`, `<0.15`) $f_q$ | Alt. thresh (`RPS + dep`, `<1.0`) $f_q$ | Baseline $\langle\log(M_{\rm HI}/M_*)\rangle_{\rm all}$ | Baseline detected-only | Det. frac |
+   | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+   | `baryons_only_no_scatter` | 0.0034 | — | 0.0000 | 0.6787 | -0.123 | -0.066 | 41.7% |
+   | `dm_no_scatter` | 0.0000 | 0.0000 | 0.0000 | 0.4341 | +0.041 | +0.076 | 48.1% |
+   | `dm_scatter_0p3` | 0.0063 | 0.0034 | 0.0000 | 0.4666 | +0.033 | +0.139 | 47.8% |
+   | `dm_scatter_0p5` | 0.0518 | 0.0410 | 0.0059 | 0.4763 | +0.026 | +0.263 | 47.3% |
+   | `dm_scatter_0p3_cgm_plus_0p5dex` | 0.0127 | — | 0.0000 | 0.5337 | -0.033 | +0.081 | 44.8% |
+
+   (For `RPS off`, `dm_scatter_0p3_cgm_plus_0p5dex` and `baryons_only_no_scatter` coincide identically with `sigma_0p3` and `sigma_0p0`, respectively.)
+
+   **Revision / withdrawal of prior ensemble conclusions.** Earlier text drew two broad conclusions from the baseline `< 0.15` column alone; **both are hereby withdrawn** because the ablations show they are driven by the hardcoded `exp(-t_since / 2.5 Gyr)` depletion draw and the arbitrary `M_HI/M* < 0.15` threshold:
+   - *Withdrawn conclusion (i)* (that the ensemble confirms feedback puffing, clumpy CGM shocks, multiple passages, or group pre-processing are required because single-pericenter RPS leaves almost all satellites gas-bearing): the baseline low $f_q$ is not a pure single-pericenter RPS result and depends strongly on the `M_HI/M* < 0.15` cutoff. With depletion removed, $f_q$ is `0.0000` (`0.30 dex`) and `0.0059` (`0.50 dex`); with threshold `M_HI/M* < 1.0` (and depletion retained), `dm_no_scatter` already yields `43.4%` quenched. (Theorem 1's *analytic* pressure comparison at `48.2 kpc` between $P_{\rm ram}^{\rm NFW+MB15}$ and baryon+NFW $P_{\rm rest}$ stands independently of this toy ensemble.)
+   - *Withdrawn conclusion (ii)* (that raising pre-infall scatter from `0.30` to `0.50 dex` produces a `4x` larger fractional jump in $f_q$, `8.2x` vs `2.0x`, than a `+0.5 dex` CGM boost): with RPS switched off entirely (depletion only), $f_q$ at `0.30` and `0.50 dex` scatter already reaches `0.0034` and `0.0410` (vs `0.0063` and `0.0518` with RPS on), showing most of the baseline `< 0.15` jump comes from the random depletion factor pushing the lower tail below `0.15`. With threshold `M_HI/M* < 1.0`, raising scatter (`0.4763 / 0.4666 = 1.021x`) matters **less** than the `+0.5 dex` CGM boost (`0.5337 / 0.4666 = 1.144x`).
+
+   This ensemble is retained strictly as an illustrative toy forward model demonstrating, under the stated assumptions, how left-censoring at `0.3 Jy km/s` (`32 Mpc`) biases detected-only mean $\log_{10}(M_{\rm HI}/M_*)$ upward (by `+0.035` to `+0.237 dex` in the baseline runs).
 
 ---
 
-## Dynamic Primary-Source Audit (`data/audit_report.json`)
+## Primary-Source Audit (`data/audit_report.json`)
 
-Strictly separated into `11` `checked_by_calculation` entries (`3` pass, `8` flagged; zero hardcoded `verified`/`confirmed` booleans) and `23` `manual_reading_only` entries. Printed PDF pages were rendered to PNG and visually verified:
+Strictly separated into four categories so modelling choices and manual prose checks are never conflated with computed source defects:
 
-1. **Flagged — `arXiv:2404.14499v2` (Geha et al. 2024, SAGA IV, Sec. 5.3, p. 16):** prints `0.3 mJy km s^-1` ("roughly the flux limit of the ALFAFA survey"), a **1000x unit typo** for `0.3 Jy km s^-1` ($4.42\times 10^4\text{–}1.13\times 10^5\,M_\odot$ vs $4.42\times 10^7\text{–}1.13\times 10^8\,M_\odot$ at $25\text{–}40\,\mathrm{Mpc}$). Also flags minor text-vs-table mismatch (`15 ± 7%` in Sec. III.3 vs `0.132 ± 0.048` in Table A.2 at `275.8 kpc`, $0.21\sigma$ apart).
-2. **Flagged — `arXiv:2210.14237v2` (Greene et al. 2023, ELVES III, Sec. 4.2, p. 13):** prose states *"longer quenching times at smaller radial distance"*, contradicting the next sentence (*"quench more quickly when closer to the host"*), Figure 10's plotted curves, and Figure 10's caption (*"shorter/longer quenching times at smaller/larger projected distance"*).
-3. **Flagged — `arXiv:2311.02152v2` (Jones et al. 2024, Sec. 4.2, p. 11):** prints *"below a $\log M_{\rm HI}/M_* = 1$"* (ratio `10`) immediately after *"at approximately a gas fraction of unity"* ($\log M_{\rm HI}/M_* = 0$), a **1.0 dex typo**. Also flags pure-baryon RPS toy-model sensitivity (`+1.007 dex` DM omission at $M_* = 10^8\,M_\odot, R_{\rm HI}$; `-0.165 dex` for $v_{\max}: 275\to 350\,\mathrm{km\,s^{-1}}$).
-4. **Flagged — `arXiv:1412.3116v2` (Miller & Bregman 2015, *ApJ* 800, 14, Abstract p. 1 & Table 2):** Abstract drops the `10^-2` multiplier present in Table 2's column header (`1.35 ± 0.24 cm^-3 kpc^{3beta}` vs `10^-2 cm^-3 kpc^{3beta}`, confirmed against Sec. 4.3 p. 9 printing `1.3 × 10^-2`). In addition, Table 2 masses (`3.8e9`, `4.3e10 M_sun`) match $Z^{-1}$ scaling of `0.0135` (`3.80e9`, `4.27e10 M_sun`, `<0.7%`) rather than optically thin emission $I \propto Z n_e^2 \implies n_e \propto Z^{-1/2}$ (`2.08e9`, `2.34e10 M_sun`).
-5. **Flagged — `arXiv:2212.07518v2` (Samuel et al. 2023, Sec. 3.3.1):** `rp^-4` pulse width (`181.9 Myr`) exceeds `112.8 Myr` by `61.2%` (`>60%` audit threshold), while the Gaussian width (`114.0 Myr`) matches to `1.0%`.
-6. **Flagged — Legacy `solve.cpp` read-only audit:** 8 structural defects identified (disconnected `idx%7` $M_{200}$ vs `idx%8` $M_*$; missing DM restoring force; point-mass $M_{\rm host}=10^{12}\,M_\odot$ inside $r_p$ inflating $v_p^2$ by `2.51x` at `20 kpc`; fixed $M_g = 3 M_*$ omitting scatter, mass slope, and He factor; uniform 3D radial draw; arbitrary $f_{\rm ret} < 0.1$ proxy; unused `M200`/`R200`/`c`; zero survey censoring).
-7. **Passing checks:** `Karunakaran et al. (2022)` Eq. (2) prefactor (`2.356e5 * 5 * 50 = 5.890e7`, exact); `Bradford et al. (2015)` broken power-law continuity (`0.0104 dex` jump at $10^{8.6}\,M_\odot$); `Geha et al. (2024)` MW 5-satellite draw probability (`0.182` vs `0.16`).
+- **`checked_by_calculation` (`8` entries: `3` pass, `5` flagged):** numeric/algebraic checks applying formulas to values transcribed from inspected PDFs/HTMLs (or legacy `solve.cpp`); `status` is set by numeric thresholds with zero hardcoded `verified`/`confirmed` booleans and zero string self-comparisons.
+- **`textual_discrepancies_manual_reading` (`1` entry):** prose contradiction identified by reading printed PDF/HTML pages (not computed programmatically from source files).
+- **`modeling_sensitivity_notes` (`2` entries, not flagged as defects):** modelling choices and illustrative order-of-magnitude comparisons.
+- **`manual_reading_only` (`23` entries):** bibliographic record of inspected primary sources.
+
+**Flagged in `checked_by_calculation` (`5`):**
+1. **`arXiv:2404.14499v2` (Geha et al. 2024, SAGA IV, Sec. 5.3, p. 16):** prints `0.3 mJy km s^-1` ("roughly the flux limit of the ALFAFA survey"), a **1000x unit typo** for `0.3 Jy km s^-1` ($4.42\times 10^4\text{–}1.13\times 10^5\,M_\odot$ vs $4.42\times 10^7\text{–}1.13\times 10^8\,M_\odot$ at $25\text{–}40\,\mathrm{Mpc}$).
+2. **`arXiv:2404.14499v2` (Geha et al. 2024, SAGA IV, Sec. III.3 vs Table A.2):** minor text-vs-table mismatch (`15 ± 7%` in Sec. III.3 vs `0.132 ± 0.048` in Table A.2 at `275.8 kpc`, $0.21\sigma$ apart).
+3. **`arXiv:2311.02152v2` (Jones et al. 2024, Sec. 4.2, p. 11):** prints *"below a $\log M_{\rm HI}/M_* = 1$"* (ratio `10`) immediately after *"at approximately a gas fraction of unity"* ($\log M_{\rm HI}/M_* = 0$), a **1.0 dex typo**.
+4. **`arXiv:1412.3116v2` (Miller & Bregman 2015, *ApJ* 800, 14, Abstract p. 1 & Table 2):** Abstract drops the `10^-2` multiplier present in Table 2's column header (`1.35 ± 0.24 cm^-3 kpc^{3beta}` vs `10^-2 cm^-3 kpc^{3beta}`, confirmed against Sec. 4.3 p. 9 printing `1.3 × 10^-2`). In addition, Table 2 masses (`3.8e9`, `4.3e10 M_sun`) match $Z^{-1}$ scaling of `0.0135` (`3.80e9`, `4.27e10 M_sun`, `<0.7%`) rather than optically thin emission $I \propto Z n_e^2 \implies n_e \propto Z^{-1/2}$ (`2.08e9`, `2.34e10 M_sun`).
+5. **Legacy `solve.cpp` read-only audit:** 8 structural defects identified (disconnected `idx%7` $M_{200}$ vs `idx%8` $M_*$; missing DM restoring force; point-mass $M_{\rm host}=10^{12}\,M_\odot$ inside $r_p$ inflating $v_p^2$ by `2.508x` at `20 kpc`; fixed $M_g = 3 M_*$ omitting scatter, mass slope, and He factor; uniform 3D radial draw; arbitrary $f_{\rm ret} < 0.1$ proxy; unused `M200`/`R200`/`c`; zero survey censoring).
+
+**Passing in `checked_by_calculation` (`3`):** `Karunakaran et al. (2022)` Eq. (2) prefactor (`2.356e5 * 5 * 50 = 5.890e7`, exact); `Bradford et al. (2015)` broken power-law continuity (`0.0104 dex` jump at $10^{8.6}\,M_\odot$); `Geha et al. (2024)` MW 5-satellite draw probability (`0.182` binned vs `0.16` reported).
+
+**Manual-reading textual discrepancy (`1`, not a computed source check):**
+- **`arXiv:2210.14237v2` (Greene et al. 2023, ELVES III, Sec. 4.2 vs Fig. 10 caption, p. 13):** prose states *"longer quenching times at smaller radial distance"*, contradicting the next sentence (*"quench more quickly when closer to the host"*), Figure 10's plotted curves, and Figure 10's caption (*"shorter/longer quenching times at smaller/larger projected distance"*). Identified by reading the printed PDF/HTML pages, not by automated text comparison.
+
+**Modelling-sensitivity and context notes (`2`, not flagged as defects):**
+- **`arXiv:2311.02152v2` (Jones et al. 2024, Sec. IV.4 Eq. 1) — modelling choice:** pure-baryon Gunn–Gott Eq. (1) and `v_max = 275 km/s` (the SAGA satellite velocity cut) are explicit toy-model choices stated in the paper; adding an NFW DM halo restoring force raises $P_{\rm rest}$ at $R_{\rm HI}$ ($M_* = 10^8\,M_\odot$) by `+1.007 dex`, and raising $v_{\max}$ from `275` to `350 km/s` lowers inferred $\log_{10}\rho_{\rm CGM}$ by `-0.165 dex` (median $v$) or `-0.169 dex` (mean $v^2$).
+- **`arXiv:2212.07518v2` (Samuel et al. 2023, Sec. 3.3.1 Eq. 9) — illustrative context:** $I_{\rm ram} \approx 3.5\,\mathrm{Gyr}^{-1}$ is obtained empirically from cosmological simulations with no pulse shape specified in the text. Mapping it onto sample pulse families yields `114.0 Myr` (Gaussian), `142.9 Myr` ($\operatorname{sech}^2$), and `181.9 Myr` ($(1+(t/\tau)^2)^{-2}$), all comparable in order of magnitude to an illustrative `30 kpc / 260 km/s = 112.8 Myr` crossing time.

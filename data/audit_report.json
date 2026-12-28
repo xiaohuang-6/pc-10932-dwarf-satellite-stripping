@@ -1,5 +1,5 @@
 {
-  "audit_policy": "Strictly dynamic calculation-based audit; zero hardcoded verified/confirmed booleans.",
+  "audit_policy": "checked_by_calculation applies programmatic arithmetic/algebraic checks to values transcribed from inspected PDFs/HTMLs (or legacy solve.cpp), with zero hardcoded verified/confirmed booleans; textual contradictions found by manual reading live in textual_discrepancies_manual_reading; modelling choices and illustrative context comparisons live in modeling_sensitivity_notes and are not flagged as defects.",
   "checked_by_calculation": [
     {
       "computed_check": {
@@ -64,31 +64,6 @@
     },
     {
       "computed_check": {
-        "dm_restoring_omission_dex_at_logM8_rHI": 1.0067700877161097,
-        "salem2015_mw_log10_rho_48p2kpc": -27.67075154066627,
-        "vmax_275_to_350_shift_dex": -0.16537996285690484
-      },
-      "finding": "Significant modeling sensitivity: omitting DM halo vertical restoring force understates P_rest at R_HI (M_*=10^8) by >0.3 dex while shifting v_max 275->350 km/s lowers inferred rho_CGM by ~0.18 dex.",
-      "id": "jones24_rps_toy_model_dm_and_vmax_sensitivity",
-      "printed_claim": "Pure-baryon Gunn-Gott Eq. (1) yields average log10(rho_CGM / g cm^-3) ~ -27.3 (v_max = 275 km/s)",
-      "source": "Jones et al. (2024), arXiv:2311.02152v2, Sec. IV.4 Eq. (1)",
-      "status": "flagged"
-    },
-    {
-      "computed_check": {
-        "local_pdf_confirmed_both_phrases": true,
-        "polarity_fig10_caption": -1,
-        "polarity_sentence_1": 1,
-        "polarity_sentence_2": -1
-      },
-      "finding": "Sign/direction typo in Sec. IV.2 body prose ('longer' should read 'shorter' to match both the immediately following sentence and Fig. 10 caption).",
-      "id": "elves3_sec_iv2_radial_tq_polarity_reversal",
-      "printed_claim": "Text: 'longer quenching times at smaller radial distance' vs next sentence: 'quench more quickly when closer to the host' & Fig. 10 caption: 'shorter/longer quenching times at smaller/larger projected distance'",
-      "source": "Greene et al. (2023), ELVES III, arXiv:2210.14237v2, Sec. 4.2 vs Fig. 10 caption (p. 13)",
-      "status": "flagged"
-    },
-    {
-      "computed_check": {
         "computed_2p356e5_times_5_times_50": 58900000.0,
         "printed_prefactor": 58900000.0,
         "relative_diff": 0.0
@@ -131,25 +106,12 @@
     },
     {
       "computed_check": {
-        "implied_sigma_gaussian_Myr": 113.98350868612363,
-        "implied_tau_rp_m4_Myr": 181.89136353359467,
-        "mw_crossing_time_30kpc_260kms_Myr": 112.82217942470645,
-        "relative_diff": 0.6121950884221534
-      },
-      "finding": "Analytic pulse inversion shows I_ram = 3.5 Gyr^-1 corresponds to tau ~ 114-182 Myr, directly matching a typical MW inner-halo pericenter crossing time (30 kpc / 260 km/s = 113 Myr).",
-      "id": "samuel23_impulsiveness_vs_crossing_time",
-      "printed_claim": "I_ram ~ 3.5 Gyr^-1 divides smooth vs rapid (<1 Gyr) ram-pressure quenching",
-      "source": "Samuel et al. (2023), MNRAS 525, 3849 (arXiv:2212.07518v2), Sec. 3.3.1 Eq. (9)",
-      "status": "flagged"
-    },
-    {
-      "computed_check": {
         "dm_restoring_bias_dex_m6_at_rhi": 1.1264409652784928,
         "implied_keplerian_ra_over_rp": 3.0,
         "legacy_vp2_over_nfw_at_20kpc": 2.5076416888346618,
         "num_distinct_structural_defects": 8
       },
-      "finding": "Read-only audit confirms 8 structural defects: (1) disconnected idx%7 M200 vs idx%8 Ms, (2) missing DM halo restoring force, (3) point-mass M_host=1e12 inside r_p inflating v_p^2, (4) constant M_g=3 M_s omitting scatter/mass trend/He factor, (5) uniform 3D r sampling, (6) arbitrary f_ret<0.1 quenching proxy with zero SF delay, (7) dead M200/R200/c fields, (8) zero survey censoring/likelihood.",
+      "finding": "Read-only audit identifies 8 structural defects: (1) disconnected idx%7 M200 vs idx%8 Ms, (2) missing DM halo restoring force, (3) point-mass M_host=1e12 inside r_p inflating v_p^2, (4) constant M_g=3 M_s omitting scatter/mass trend/He factor, (5) uniform 3D r sampling, (6) arbitrary f_ret<0.1 quenching proxy with zero SF delay, (7) dead M200/R200/c fields, (8) zero survey censoring/likelihood.",
       "id": "legacy_pc10932_solve_cpp_formula_audit",
       "printed_claim": "Point-mass host v_p^2 = 1.5 G M_host / r_p, pure-baryon Gunn-Gott restoring pressure, disconnected M200/Ms, fixed M_g=3 M_s",
       "source": "Legacy synthetic script solve.cpp (read-only audit; zero raw rows reused or redistributed)",
@@ -338,8 +300,48 @@
       "role": "companion"
     }
   ],
-  "n_checked_by_calculation": 11,
-  "n_flagged": 8,
+  "modeling_sensitivity_notes": [
+    {
+      "classification": "modeling_choice",
+      "id": "jones24_rps_toy_model_dm_and_vmax_sensitivity",
+      "note": "Modelling choice, not a defect: Jones et al. (2024) explicitly introduce Eq. (1) and v_max = 275 km/s (the SAGA satellite velocity cut) as a simplistic toy model. Including an NFW DM halo vertical restoring force raises P_rest at R_HI (M_*=10^8 M_sun) by +1.007 dex, and raising v_max from 275 to 350 km/s lowers inferred log10(rho_CGM) by -0.165 dex (median v) or -0.169 dex (mean v^2).",
+      "printed_claim": "Pure-baryon Gunn-Gott Eq. (1) yields average log10(rho_CGM / g cm^-3) ~ -27.3 (v_max = 275 km/s)",
+      "sensitivity_metrics": {
+        "dm_restoring_omission_dex_at_logM8_rHI": 1.0067700877161097,
+        "salem2015_mw_log10_rho_48p2kpc": -27.67075154066627,
+        "vmax_275_to_350_shift_dex_mean_v2": -0.16856347294003085,
+        "vmax_275_to_350_shift_dex_median_v": -0.16537996285690484
+      },
+      "source": "Jones et al. (2024), arXiv:2311.02152v2, Sec. IV.4 Eq. (1)"
+    },
+    {
+      "classification": "context_note",
+      "id": "samuel23_impulsiveness_vs_crossing_time",
+      "illustrative_pulse_widths": {
+        "illustrative_mw_crossing_time_30kpc_260kms_Myr": 112.82217942470645,
+        "implied_sigma_gaussian_Myr": 113.98350868612363,
+        "implied_tau_rp_m4_Myr": 181.89136353359467,
+        "implied_tau_sech2_Myr": 142.85714285714286
+      },
+      "note": "Illustrative context, not a defect: Samuel et al. (2023) obtain I_ram ~ 3.5 Gyr^-1 empirically from cosmological simulations and prescribe no analytic pulse shape in the text. Mapping I_ram = 3.5 Gyr^-1 onto sample pulse families yields widths 114.0 Myr (Gaussian), 142.9 Myr (sech^2), and 181.9 Myr ((1+(t/tau)^2)^-2), all of the same order as an illustrative 30 kpc / 260 km/s = 112.8 Myr crossing time.",
+      "printed_claim": "I_ram ~ 3.5 Gyr^-1 divides smooth vs rapid (<1 Gyr) ram-pressure quenching",
+      "source": "Samuel et al. (2023), MNRAS 525, 3849 (arXiv:2212.07518v2), Sec. 3.3.1 Eq. (9)"
+    }
+  ],
+  "n_checked_by_calculation": 8,
+  "n_flagged": 5,
   "n_manual_reading_only": 23,
-  "n_pass": 3
+  "n_modeling_sensitivity_notes": 2,
+  "n_pass": 3,
+  "n_textual_discrepancies_manual_reading": 1,
+  "textual_discrepancies_manual_reading": [
+    {
+      "classification": "noted_manual_reading",
+      "detection_method": "Manual reading of arXiv:2210.14237v2 PDF/HTML (not computed programmatically from source files).",
+      "finding": "Direction typo in Sec. 4.2 body prose ('longer' should read 'shorter' to match both the immediately following sentence and Fig. 10 caption).",
+      "id": "elves3_sec_iv2_radial_tq_polarity_reversal",
+      "printed_claim": "Text: 'longer quenching times at smaller radial distance' vs next sentence: 'quench more quickly when closer to the host' & Fig. 10 caption: 'shorter/longer quenching times at smaller/larger projected distance'",
+      "source": "Greene et al. (2023), ELVES III, arXiv:2210.14237v2, Sec. 4.2 vs Fig. 10 caption (p. 13)"
+    }
+  ]
 }
