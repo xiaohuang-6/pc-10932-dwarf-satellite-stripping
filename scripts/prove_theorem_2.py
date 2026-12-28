@@ -357,27 +357,69 @@ def tobit_jones2024_analysis() -> dict:
     # 6. Exact naive upper-limit-as-value comparison (sanity check)
     ols_ul_as_val = ols(X_all, y)
 
-    # 7. Propagate a uniform 0.5 dex gas deficit (Jones+24 sim offset) through exact Gaussian threshold
-    # P(Y < tau_q) with Y ~ N(mu_0 - Delta, sigma^2), sigma = 0.285 (Bradford+15 low-mass) and 0.45 (post-infall)
-    # Using fiducial Bradford+15 log(M_HI/M_*) = 0.052*log M_* + 0.090 at log M_* = 7.0, 7.5, 8.0, 8.5
+    # 7. Propagate a uniform 0.5 dex gas deficit (Jones+24 sim offset) through exact Gaussian threshold:
+    #    (a) tau_gas = 1.0 (log10(M_HI/M_*) = 0): GAS-POOR fraction f_gaspoor (NOT quenched fraction f_q!
+    #        Jones+24 define unity as the gas-poor/gas-rich dividing line, and Table 2 contains actively
+    #        star-forming NUV/Halpha-detected satellites below M_HI/M* = 1).
+    #    (b) tau_q = 0.15 (log10(0.15) = -0.8239): matching Theorem 5's baseline quenching threshold.
+    # Using fiducial Bradford+15 log(M_HI/M_*) = 0.052*log M_* + 0.090 at log M_* = 7.0, 7.5, 8.0, 8.5.
+    below_unity = [r for r in recs if r["log_mhi_over_mstar"] < 0.0]
+    below_unity_nuv_det = [r for r in below_unity if r["log_sfr_nuv"] is not None and not r["log_sfr_nuv_ul"]]
+    below_unity_ha_cov = [r for r in below_unity if r["log_sfr_ha"] is not None]
+    below_unity_ha_det = [r for r in below_unity_ha_cov if not r["log_sfr_ha_ul"]]
+    below_unity_both = [
+        r for r in below_unity
+        if r["log_sfr_nuv"] is not None and not r["log_sfr_nuv_ul"]
+        and r["log_sfr_ha"] is not None and not r["log_sfr_ha_ul"]
+    ]
+    below_unity_check = {
+        "threshold_mhi_over_mstar": 1.0,
+        "n_total": len(below_unity),
+        "n_hi_det": sum(1 for r in below_unity if not r["is_upper_limit"]),
+        "n_hi_ul": sum(1 for r in below_unity if r["is_upper_limit"]),
+        "n_nuv_det": len(below_unity_nuv_det),
+        "n_ha_covered": len(below_unity_ha_cov),
+        "n_ha_det": len(below_unity_ha_det),
+        "n_both_nuv_ha_det": len(below_unity_both),
+        "log_mstar_min": min(r["log_mstar"] for r in below_unity),
+        "log_mstar_max": max(r["log_mstar"] for r in below_unity),
+    }
+
+    log10_tau015 = mp.log10(mp.mpf("0.15"))
     deficit_prop = []
+    deficit_prop_015 = []
     for lms in [7.0, 7.5, 8.0, 8.5]:
         mu0 = 1.052 * lms + 0.236 - math.log10(1.4) - lms
         for sig_val in [0.285, 0.45, 0.65]:
             for delta_obs in [0.3, 0.5, 0.7]:
-                fq_obs = float(mp_Phi((mp.mpf("0.0") - mp.mpf(str(mu0 - delta_obs))) / mp.mpf(str(sig_val))))
-                fq_sim = float(mp_Phi((mp.mpf("0.0") - mp.mpf(str(mu0 - delta_obs - 0.5))) / mp.mpf(str(sig_val))))
+                fgp_obs = float(mp_Phi((mp.mpf("0.0") - mp.mpf(str(mu0 - delta_obs))) / mp.mpf(str(sig_val))))
+                fgp_sim = float(mp_Phi((mp.mpf("0.0") - mp.mpf(str(mu0 - delta_obs - 0.5))) / mp.mpf(str(sig_val))))
                 deficit_prop.append({
                     "log_mstar": lms,
                     "sigma_dex": sig_val,
                     "delta_obs_dex": delta_obs,
-                    "fq_obs_at_tau1": fq_obs,
-                    "fq_sim_minus_0p5dex": fq_sim,
-                    "delta_fq_predicted": fq_sim - fq_obs,
+                    "threshold_mhi_over_mstar": 1.0,
+                    "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
+                    "f_gaspoor_obs_at_tau1": fgp_obs,
+                    "f_gaspoor_sim_minus_0p5dex": fgp_sim,
+                    "delta_f_gaspoor_predicted": fgp_sim - fgp_obs,
+                })
+                fq15_obs = float(mp_Phi((log10_tau015 - mp.mpf(str(mu0 - delta_obs))) / mp.mpf(str(sig_val))))
+                fq15_sim = float(mp_Phi((log10_tau015 - mp.mpf(str(mu0 - delta_obs - 0.5))) / mp.mpf(str(sig_val))))
+                deficit_prop_015.append({
+                    "log_mstar": lms,
+                    "sigma_dex": sig_val,
+                    "delta_obs_dex": delta_obs,
+                    "threshold_mhi_over_mstar": 0.15,
+                    "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+                    "f_lt015_obs": fq15_obs,
+                    "f_lt015_sim_minus_0p5dex": fq15_sim,
+                    "delta_f_lt015_predicted": fq15_sim - fq15_obs,
                 })
 
     # Extract concise headline numbers for the 0.5-dex propagation (log M_*=7.5, delta_obs=0.5)
     head_0p5 = [r for r in deficit_prop if r["log_mstar"] == 7.5 and r["delta_obs_dex"] == 0.5]
+    head_0p5_015 = [r for r in deficit_prop_015 if r["log_mstar"] == 7.5 and r["delta_obs_dex"] == 0.5]
 
     return {
         "source": j24["source"],
@@ -415,8 +457,11 @@ def tobit_jones2024_analysis() -> dict:
         },
         "b15_residual_all_tobit": tobit_b15_all,
         "b15_residual_radial_tobit": tobit_b15_rad,
+        "table2_below_unity_sfr_check": below_unity_check,
         "offset_0p5dex_propagation_headline": head_0p5,
         "offset_0p5dex_propagation_grid": deficit_prop,
+        "offset_0p5dex_propagation_tau_0p15_headline": head_0p5_015,
+        "offset_0p5dex_propagation_tau_0p15_grid": deficit_prop_015,
     }
 
 
@@ -463,6 +508,22 @@ def main() -> None:
         f"T2_OUTER(>=100kpc, {out_r['n_det']}/{out_r['n_total']} det): det_mean={out_r['det_only_mean_log_fg']:.3f} vs Tobit={out_r['tobit_mean_log_fg']:.3f}+-{out_r['tobit_se_log_fg']:.3f} "
         f"(bias={out_r['upward_bias_dex']:+.3f} dex); B15_resid Tobit={out_r['tobit_mean_b15_resid']:+.3f}+-{out_r['tobit_se_b15_resid']:.3f}"
     )
+    bu = tobit["table2_below_unity_sfr_check"]
+    print(
+        f"T2_BELOW_UNITY(M_HI/M*<1): n={bu['n_total']} (HI det={bu['n_hi_det']}, ul={bu['n_hi_ul']}), "
+        f"NUV_det={bu['n_nuv_det']}/{bu['n_total']}, Ha_det={bu['n_ha_det']}/{bu['n_ha_covered']}, "
+        f"logM*=[{bu['log_mstar_min']:.2f},{bu['log_mstar_max']:.2f}]"
+    )
+    h1 = tobit["offset_0p5dex_propagation_headline"]
+    h15 = tobit["offset_0p5dex_propagation_tau_0p15_headline"]
+    print("T2_OFFSET_0P5_GASPOOR(tau=1.0, logM=7.5, d=0.5): " + ", ".join(
+        f"sig={r['sigma_dex']}: +{r['delta_f_gaspoor_predicted']:.3f} ({r['f_gaspoor_obs_at_tau1']:.3f}->{r['f_gaspoor_sim_minus_0p5dex']:.3f})"
+        for r in h1
+    ))
+    print("T2_OFFSET_0P5_LT015(tau=0.15, logM=7.5, d=0.5): " + ", ".join(
+        f"sig={r['sigma_dex']}: +{r['delta_f_lt015_predicted']:.3f} ({r['f_lt015_obs']:.3f}->{r['f_lt015_sim_minus_0p5dex']:.3f})"
+        for r in h15
+    ))
 
 
 if __name__ == "__main__":

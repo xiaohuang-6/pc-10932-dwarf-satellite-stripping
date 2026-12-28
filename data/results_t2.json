@@ -130,318 +130,790 @@
     "model_radial": "log10(M_HI/M_*) = a + b * (D_proj / 100 kpc)",
     "offset_0p5dex_propagation_grid": [
       {
-        "delta_fq_predicted": 0.5930861489134027,
+        "delta_f_gaspoor_predicted": 0.5930861489134027,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.29463243713952253,
-        "fq_sim_minus_0p5dex": 0.8877185860529252,
+        "f_gaspoor_obs_at_tau1": 0.29463243713952253,
+        "f_gaspoor_sim_minus_0p5dex": 0.8877185860529252,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.0,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.4080435450418929,
+        "delta_f_gaspoor_predicted": 0.4080435450418929,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.5642890965936294,
-        "fq_sim_minus_0p5dex": 0.9723326416355222,
+        "f_gaspoor_obs_at_tau1": 0.5642890965936294,
+        "f_gaspoor_sim_minus_0p5dex": 0.9723326416355222,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.0,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.18947943993863237,
+        "delta_f_gaspoor_predicted": 0.18947943993863237,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.8060981304807995,
-        "fq_sim_minus_0p5dex": 0.9955775704194318,
+        "f_gaspoor_obs_at_tau1": 0.8060981304807995,
+        "f_gaspoor_sim_minus_0p5dex": 0.9955775704194318,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.0,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.4129059249492222,
+        "delta_f_gaspoor_predicted": 0.4129059249492222,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.36619888921830546,
-        "fq_sim_minus_0p5dex": 0.7791048141675276,
+        "f_gaspoor_obs_at_tau1": 0.36619888921830546,
+        "f_gaspoor_sim_minus_0p5dex": 0.7791048141675276,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.0,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.34673038686019997,
+        "delta_f_gaspoor_predicted": 0.34673038686019997,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.540822770718876,
-        "fq_sim_minus_0p5dex": 0.8875531575790759,
+        "f_gaspoor_obs_at_tau1": 0.540822770718876,
+        "f_gaspoor_sim_minus_0p5dex": 0.8875531575790759,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.0,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.2435536868047502,
+        "delta_f_gaspoor_predicted": 0.2435536868047502,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.7077938671945152,
-        "fq_sim_minus_0p5dex": 0.9513475539992654,
+        "f_gaspoor_obs_at_tau1": 0.7077938671945152,
+        "f_gaspoor_sim_minus_0p5dex": 0.9513475539992654,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.0,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.29637710281202695,
+        "delta_f_gaspoor_predicted": 0.29637710281202695,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.4064346431621038,
-        "fq_sim_minus_0p5dex": 0.7028117459741308,
+        "f_gaspoor_obs_at_tau1": 0.4064346431621038,
+        "f_gaspoor_sim_minus_0p5dex": 0.7028117459741308,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.0,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.27131334831550313,
+        "delta_f_gaspoor_predicted": 0.27131334831550313,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.5282876754092073,
-        "fq_sim_minus_0p5dex": 0.7996010237247104,
+        "f_gaspoor_obs_at_tau1": 0.5282876754092073,
+        "f_gaspoor_sim_minus_0p5dex": 0.7996010237247104,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.0,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.2269635952629363,
+        "delta_f_gaspoor_predicted": 0.2269635952629363,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.647529268815284,
-        "fq_sim_minus_0p5dex": 0.8744928640782204,
+        "f_gaspoor_obs_at_tau1": 0.647529268815284,
+        "f_gaspoor_sim_minus_0p5dex": 0.8744928640782204,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.0,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.605357802068798,
+        "delta_f_gaspoor_predicted": 0.605357802068798,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.26397786175406895,
-        "fq_sim_minus_0p5dex": 0.869335663822867,
+        "f_gaspoor_obs_at_tau1": 0.26397786175406895,
+        "f_gaspoor_sim_minus_0p5dex": 0.869335663822867,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.43784852021048704,
+        "delta_f_gaspoor_predicted": 0.43784852021048704,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.5281517687951227,
-        "fq_sim_minus_0p5dex": 0.9660002890056097,
+        "f_gaspoor_obs_at_tau1": 0.5281517687951227,
+        "f_gaspoor_sim_minus_0p5dex": 0.9660002890056097,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.2141890479324653,
+        "delta_f_gaspoor_predicted": 0.2141890479324653,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.7800550275206743,
-        "fq_sim_minus_0p5dex": 0.9942440754531396,
+        "f_gaspoor_obs_at_tau1": 0.7800550275206743,
+        "f_gaspoor_sim_minus_0p5dex": 0.9942440754531396,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.41689740243510254,
+        "delta_f_gaspoor_predicted": 0.41689740243510254,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.3446830459448096,
-        "fq_sim_minus_0p5dex": 0.7615804483799121,
+        "f_gaspoor_obs_at_tau1": 0.3446830459448096,
+        "f_gaspoor_sim_minus_0p5dex": 0.7615804483799121,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.35828838382347994,
+        "delta_f_gaspoor_predicted": 0.35828838382347994,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.5178383282321946,
-        "fq_sim_minus_0p5dex": 0.8761267120556745,
+        "f_gaspoor_obs_at_tau1": 0.5178383282321946,
+        "f_gaspoor_sim_minus_0p5dex": 0.8761267120556745,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.25759172618668613,
+        "delta_f_gaspoor_predicted": 0.25759172618668613,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.6876405345404067,
-        "fq_sim_minus_0p5dex": 0.9452322607270929,
+        "f_gaspoor_obs_at_tau1": 0.6876405345404067,
+        "f_gaspoor_sim_minus_0p5dex": 0.9452322607270929,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.297823474357938,
+        "delta_f_gaspoor_predicted": 0.297823474357938,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.39099521504712353,
-        "fq_sim_minus_0p5dex": 0.6888186894050615,
+        "f_gaspoor_obs_at_tau1": 0.39099521504712353,
+        "f_gaspoor_sim_minus_0p5dex": 0.6888186894050615,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.275849903905489,
+        "delta_f_gaspoor_predicted": 0.275849903905489,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.5123517558679122,
-        "fq_sim_minus_0p5dex": 0.7882016597734012,
+        "f_gaspoor_obs_at_tau1": 0.5123517558679122,
+        "f_gaspoor_sim_minus_0p5dex": 0.7882016597734012,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.23347868074794087,
+        "delta_f_gaspoor_predicted": 0.23347868074794087,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.6325665025598691,
-        "fq_sim_minus_0p5dex": 0.86604518330781,
+        "f_gaspoor_obs_at_tau1": 0.6325665025598691,
+        "f_gaspoor_sim_minus_0p5dex": 0.86604518330781,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.6139332734926943,
+        "delta_f_gaspoor_predicted": 0.6139332734926943,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.2350372718673591,
-        "fq_sim_minus_0p5dex": 0.8489705453600535,
+        "f_gaspoor_obs_at_tau1": 0.2350372718673591,
+        "f_gaspoor_sim_minus_0p5dex": 0.8489705453600535,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.0,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.4667406456291221,
+        "delta_f_gaspoor_predicted": 0.4667406456291221,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.4917810206646621,
-        "fq_sim_minus_0p5dex": 0.9585216662937842,
+        "f_gaspoor_obs_at_tau1": 0.4917810206646621,
+        "f_gaspoor_sim_minus_0p5dex": 0.9585216662937842,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.0,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.24045312134993335,
+        "delta_f_gaspoor_predicted": 0.24045312134993335,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.7521120260891369,
-        "fq_sim_minus_0p5dex": 0.9925651474390702,
+        "f_gaspoor_obs_at_tau1": 0.7521120260891369,
+        "f_gaspoor_sim_minus_0p5dex": 0.9925651474390702,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.0,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.4196627066861751,
+        "delta_f_gaspoor_predicted": 0.4196627066861751,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.3236582749836586,
-        "fq_sim_minus_0p5dex": 0.7433209816698337,
+        "f_gaspoor_obs_at_tau1": 0.3236582749836586,
+        "f_gaspoor_sim_minus_0p5dex": 0.7433209816698337,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.0,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.36911693141571494,
+        "delta_f_gaspoor_predicted": 0.36911693141571494,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.4947944258672687,
-        "fq_sim_minus_0p5dex": 0.8639113572829836,
+        "f_gaspoor_obs_at_tau1": 0.4947944258672687,
+        "f_gaspoor_sim_minus_0p5dex": 0.8639113572829836,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.0,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.2716151117161638,
+        "delta_f_gaspoor_predicted": 0.2716151117161638,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.6669096383283237,
-        "fq_sim_minus_0p5dex": 0.9385247500444875,
+        "f_gaspoor_obs_at_tau1": 0.6669096383283237,
+        "f_gaspoor_sim_minus_0p5dex": 0.9385247500444875,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.0,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.29882154950063183,
+        "delta_f_gaspoor_predicted": 0.29882154950063183,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.3757257217381274,
-        "fq_sim_minus_0p5dex": 0.6745472712387592,
+        "f_gaspoor_obs_at_tau1": 0.3757257217381274,
+        "f_gaspoor_sim_minus_0p5dex": 0.6745472712387592,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.0,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.2800354867030873,
+        "delta_f_gaspoor_predicted": 0.2800354867030873,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.49639608773127974,
-        "fq_sim_minus_0p5dex": 0.7764315744343671,
+        "f_gaspoor_obs_at_tau1": 0.49639608773127974,
+        "f_gaspoor_sim_minus_0p5dex": 0.7764315744343671,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.0,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.23981507804388302,
+        "delta_f_gaspoor_predicted": 0.23981507804388302,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.6173996938890808,
-        "fq_sim_minus_0p5dex": 0.8572147719329638,
+        "f_gaspoor_obs_at_tau1": 0.6173996938890808,
+        "f_gaspoor_sim_minus_0p5dex": 0.8572147719329638,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.0,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.6186552253105598,
+        "delta_f_gaspoor_predicted": 0.6186552253105598,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.20794112631992456,
-        "fq_sim_minus_0p5dex": 0.8265963516304844,
+        "f_gaspoor_obs_at_tau1": 0.20794112631992456,
+        "f_gaspoor_sim_minus_0p5dex": 0.8265963516304844,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.5,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.49428390677623585,
+        "delta_f_gaspoor_predicted": 0.49428390677623585,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.4554785237263376,
-        "fq_sim_minus_0p5dex": 0.9497624305025735,
+        "f_gaspoor_obs_at_tau1": 0.4554785237263376,
+        "f_gaspoor_sim_minus_0p5dex": 0.9497624305025735,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.5,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.26808997123259215,
+        "delta_f_gaspoor_predicted": 0.26808997123259215,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.7223788405168524,
-        "fq_sim_minus_0p5dex": 0.9904688117494446,
+        "f_gaspoor_obs_at_tau1": 0.7223788405168524,
+        "f_gaspoor_sim_minus_0p5dex": 0.9904688117494446,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.5,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.4211771476199419,
+        "delta_f_gaspoor_predicted": 0.4211771476199419,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.30318181933738636,
-        "fq_sim_minus_0p5dex": 0.7243589669573283,
+        "f_gaspoor_obs_at_tau1": 0.30318181933738636,
+        "f_gaspoor_sim_minus_0p5dex": 0.7243589669573283,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.5,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.37912824825716773,
+        "delta_f_gaspoor_predicted": 0.37912824825716773,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.4717678856432822,
-        "fq_sim_minus_0p5dex": 0.8508961339004499,
+        "f_gaspoor_obs_at_tau1": 0.4717678856432822,
+        "f_gaspoor_sim_minus_0p5dex": 0.8508961339004499,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.5,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.28553650586249446,
+        "delta_f_gaspoor_predicted": 0.28553650586249446,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.6456556767288832,
-        "fq_sim_minus_0p5dex": 0.9311921825913777,
+        "f_gaspoor_obs_at_tau1": 0.6456556767288832,
+        "f_gaspoor_sim_minus_0p5dex": 0.9311921825913777,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.5,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.2993667882699656,
+        "delta_f_gaspoor_predicted": 0.2993667882699656,
         "delta_obs_dex": 0.3,
-        "fq_obs_at_tau1": 0.36064843258994345,
-        "fq_sim_minus_0p5dex": 0.660015220859909,
+        "f_gaspoor_obs_at_tau1": 0.36064843258994345,
+        "f_gaspoor_sim_minus_0p5dex": 0.660015220859909,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.5,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.28385195444408057,
+        "delta_f_gaspoor_predicted": 0.28385195444408057,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.4804461833916553,
-        "fq_sim_minus_0p5dex": 0.7642981378357359,
+        "f_gaspoor_obs_at_tau1": 0.4804461833916553,
+        "f_gaspoor_sim_minus_0p5dex": 0.7642981378357359,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.5,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.24594840974456356,
+        "delta_f_gaspoor_predicted": 0.24594840974456356,
         "delta_obs_dex": 0.7,
-        "fq_obs_at_tau1": 0.6020506352139892,
-        "fq_sim_minus_0p5dex": 0.8479990449585527,
+        "f_gaspoor_obs_at_tau1": 0.6020506352139892,
+        "f_gaspoor_sim_minus_0p5dex": 0.8479990449585527,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 8.5,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
       }
     ],
     "offset_0p5dex_propagation_headline": [
       {
-        "delta_fq_predicted": 0.43784852021048704,
+        "delta_f_gaspoor_predicted": 0.43784852021048704,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.5281517687951227,
-        "fq_sim_minus_0p5dex": 0.9660002890056097,
+        "f_gaspoor_obs_at_tau1": 0.5281517687951227,
+        "f_gaspoor_sim_minus_0p5dex": 0.9660002890056097,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.285
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.35828838382347994,
+        "delta_f_gaspoor_predicted": 0.35828838382347994,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.5178383282321946,
-        "fq_sim_minus_0p5dex": 0.8761267120556745,
+        "f_gaspoor_obs_at_tau1": 0.5178383282321946,
+        "f_gaspoor_sim_minus_0p5dex": 0.8761267120556745,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.45
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 1.0
       },
       {
-        "delta_fq_predicted": 0.275849903905489,
+        "delta_f_gaspoor_predicted": 0.275849903905489,
         "delta_obs_dex": 0.5,
-        "fq_obs_at_tau1": 0.5123517558679122,
-        "fq_sim_minus_0p5dex": 0.7882016597734012,
+        "f_gaspoor_obs_at_tau1": 0.5123517558679122,
+        "f_gaspoor_sim_minus_0p5dex": 0.7882016597734012,
+        "label": "gas-poor fraction (M_HI/M* < 1.0), NOT quenched fraction",
         "log_mstar": 7.5,
-        "sigma_dex": 0.65
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 1.0
+      }
+    ],
+    "offset_0p5dex_propagation_tau_0p15_grid": [
+      {
+        "delta_f_lt015_predicted": 0.046526740324749453,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.00030089153224558047,
+        "f_lt015_sim_minus_0p5dex": 0.04682763185699503,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.0,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.1616863979219527,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.003175804450548113,
+        "f_lt015_sim_minus_0p5dex": 0.1648622023725008,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.0,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.3711435379617264,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.02131583395512229,
+        "f_lt015_sim_minus_0p5dex": 0.39245937191684865,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.0,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.12928207082220192,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.014895954485061964,
+        "f_lt015_sim_minus_0p5dex": 0.14417802530726387,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.0,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.22656345300879993,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.041958127355899946,
+        "f_lt015_sim_minus_0p5dex": 0.26852158036469986,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.0,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.33180775540386126,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.09957847919442736,
+        "f_lt015_sim_minus_0p5dex": 0.4313862345982886,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.0,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.1649004630060837,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.06625489959114973,
+        "f_lt015_sim_minus_0p5dex": 0.2311553625972334,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.0,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.218826375908999,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.11573403838204643,
+        "f_lt015_sim_minus_0p5dex": 0.33456041429104544,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.0,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.26534501646671005,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.1870301883761967,
+        "f_lt015_sim_minus_0p5dex": 0.4523752048429067,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.0,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.03834546148354638,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.00021412173036495998,
+        "f_lt015_sim_minus_0p5dex": 0.03855958321391134,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.1408359904989188,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.002399064347357409,
+        "f_lt015_sim_minus_0p5dex": 0.1432350548462762,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.3408105247327729,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.017065154649666608,
+        "f_lt015_sim_minus_0p5dex": 0.3578756793824395,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.11860771276764741,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.012853029816328484,
+        "f_lt015_sim_minus_0p5dex": 0.1314607425839759,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.2127810951435805,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.03703511214863571,
+        "f_lt015_sim_minus_0p5dex": 0.24981620729221624,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.31896255891241143,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.08984098330208648,
+        "f_lt015_sim_minus_0p5dex": 0.40880354221449794,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.15789537431849257,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.06126049894136918,
+        "f_lt015_sim_minus_0p5dex": 0.21915587325986174,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.21200251515553709,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.1081204656701606,
+        "f_lt015_sim_minus_0p5dex": 0.3201229808256977,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.260101253877314,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.17647216874998697,
+        "f_lt015_sim_minus_0p5dex": 0.436573422627301,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.03137091602050272,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.00015118232995876515,
+        "f_lt015_sim_minus_0p5dex": 0.03152209835046149,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.0,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.12181216468692162,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.0017984247930677188,
+        "f_lt015_sim_minus_0p5dex": 0.12361058947998933,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.0,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.31086019440347384,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.013561020579623871,
+        "f_lt015_sim_minus_0p5dex": 0.3244212149830977,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.0,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.10848272421124072,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.011057073232204916,
+        "f_lt015_sim_minus_0p5dex": 0.11953979744344563,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.0,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.19923148264008056,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.03259469458545817,
+        "f_lt015_sim_minus_0p5dex": 0.23182617722553872,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.0,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.3056900345283654,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.08082964955963517,
+        "f_lt015_sim_minus_0p5dex": 0.3865196840880006,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.0,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.1509574013001617,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.05656523405575697,
+        "f_lt015_sim_minus_0p5dex": 0.20752263535591867,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.0,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.2050786247094019,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.10087427646263313,
+        "f_lt015_sim_minus_0p5dex": 0.30595290117203505,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.0,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.2545730324131704,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.16629919121709494,
+        "f_lt015_sim_minus_0p5dex": 0.42087222363026533,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.0,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.02547573291015689,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.00010590668481787909,
+        "f_lt015_sim_minus_0p5dex": 0.025581639594974767,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.5,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.10461303449855099,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.0013378075578124407,
+        "f_lt015_sim_minus_0p5dex": 0.10595084205636343,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.5,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.28163089842955713,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.010696241433266671,
+        "f_lt015_sim_minus_0p5dex": 0.2923271398628238,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.5,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.09891906603115849,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.009483489255045267,
+        "f_lt015_sim_minus_0p5dex": 0.10840255528620375,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.5,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.18597886979106204,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.02860291037207942,
+        "f_lt015_sim_minus_0p5dex": 0.21458178016314147,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.5,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.29208585813423815,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.07251811008898484,
+        "f_lt015_sim_minus_0p5dex": 0.364603968223223,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.5,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.1441042539859862,
+        "delta_obs_dex": 0.3,
+        "f_lt015_obs": 0.052158244315187355,
+        "f_lt015_sim_minus_0p5dex": 0.19626249830117357,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.5,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.1980786886881644,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.09398876728614738,
+        "f_lt015_sim_minus_0p5dex": 0.2920674559743118,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.5,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.24878302418334824,
+        "delta_obs_dex": 0.7,
+        "f_lt015_obs": 0.15651288215314718,
+        "f_lt015_sim_minus_0p5dex": 0.4052959063364954,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 8.5,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
+      }
+    ],
+    "offset_0p5dex_propagation_tau_0p15_headline": [
+      {
+        "delta_f_lt015_predicted": 0.1408359904989188,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.002399064347357409,
+        "f_lt015_sim_minus_0p5dex": 0.1432350548462762,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.285,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.2127810951435805,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.03703511214863571,
+        "f_lt015_sim_minus_0p5dex": 0.24981620729221624,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.45,
+        "threshold_mhi_over_mstar": 0.15
+      },
+      {
+        "delta_f_lt015_predicted": 0.21200251515553709,
+        "delta_obs_dex": 0.5,
+        "f_lt015_obs": 0.1081204656701606,
+        "f_lt015_sim_minus_0p5dex": 0.3201229808256977,
+        "label": "fraction below M_HI/M* = 0.15 (Theorem 5 baseline cut)",
+        "log_mstar": 7.5,
+        "sigma_dex": 0.65,
+        "threshold_mhi_over_mstar": 0.15
       }
     ],
     "ols_det_only_radial": {
@@ -499,6 +971,18 @@
       "upward_bias_dex": 0.4071407689080488
     },
     "source": "Jones et al. (2024), arXiv:2311.02152v2, Table 2 (CC BY 4.0)",
+    "table2_below_unity_sfr_check": {
+      "log_mstar_max": 10.07,
+      "log_mstar_min": 7.56,
+      "n_both_nuv_ha_det": 7,
+      "n_ha_covered": 9,
+      "n_ha_det": 7,
+      "n_hi_det": 5,
+      "n_hi_ul": 5,
+      "n_nuv_det": 9,
+      "n_total": 10,
+      "threshold_mhi_over_mstar": 1.0
+    },
     "tobit_radial": {
       "beta": [
         -0.37604699306524514,

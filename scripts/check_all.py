@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Master verification & adversarial tamper suite for PC-10932 (29 tests with manifest, 27 without).
+"""Master verification & adversarial tamper suite for PC-10932 (31 tests with manifest, 29 without).
 
 Modes:
-  python3 -B scripts/check_all.py                       # verify saved data + C++17 + 29 tamper tests + manifest
+  python3 -B scripts/check_all.py                       # verify saved data + C++17 + 31 tamper tests + manifest
   python3 -B scripts/check_all.py --recompute           # recompute all T1-T5 + audit first
   python3 -B scripts/check_all.py --skip-manifest       # skip manifest SHA-256 check (before final build_manifest)
 """
@@ -86,6 +86,15 @@ def verify_all_data(data_dir: str, check_manifest_dir: str | None = None) -> Non
     assert tob["tobit_radial"]["n_total"] == 45 and tob["tobit_radial"]["n_det"] == 23 and tob["tobit_radial"]["n_ul"] == 22, "T2 Jones+24 counts"
     assert tob["tobit_radial"]["grad_max_mp50"] < 1e-5, "T2 Tobit gradient not converged"
     assert tob["inner_lt_100kpc"]["upward_bias_dex"] > 0.0, "T2 inner censoring bias must be positive"
+    bu = tob["table2_below_unity_sfr_check"]
+    assert bu["n_total"] == 10 and bu["n_nuv_det"] == 9 and bu["n_ha_det"] == 7, "T2 below-unity SFR counts"
+    for r in tob["offset_0p5dex_propagation_headline"]:
+        assert r["threshold_mhi_over_mstar"] == 1.0 and "gas-poor" in r["label"] and "NOT quenched" in r["label"], "T2 gas-poor label"
+        assert abs((r["f_gaspoor_sim_minus_0p5dex"] - r["f_gaspoor_obs_at_tau1"]) - r["delta_f_gaspoor_predicted"]) < 1e-12, "T2 gas-poor diff"
+    for r in tob["offset_0p5dex_propagation_tau_0p15_headline"]:
+        assert r["threshold_mhi_over_mstar"] == 0.15, "T2 tau=0.15 threshold"
+        assert abs((r["f_lt015_sim_minus_0p5dex"] - r["f_lt015_obs"]) - r["delta_f_lt015_predicted"]) < 1e-12, "T2 tau=0.15 diff"
+        assert r["delta_f_lt015_predicted"] < 0.25, "T2 tau=0.15 shift unexpectedly large"
     assert j24["n_satellites"] == 46 and j24["n_hi_covered"] == 45 and j24["n_ongoing_rps_bold"] == 4, "Jones+24 metadata mismatch"
     for r in j24["records"]:
         if r["has_hi_measurement"]:
@@ -205,6 +214,8 @@ def run_tamper_suite(check_manifest: bool) -> int:
         ("T2_tobit_grad_large", mutate("results_t2.json", lambda o: o["jones2024_tobit"]["tobit_radial"].__setitem__("grad_max_mp50", 1e-2))),
         ("T2_j24_row_identity", mutate("jones2024_table2.json", lambda o: o["records"][0].__setitem__("log_mhi_over_mstar", 0.5))),
         ("T2_j24_rps_count", mutate("jones2024_table2.json", lambda o: o.__setitem__("n_ongoing_rps_bold", 3))),
+        ("T2_gaspoor_shift_break", mutate("results_t2.json", lambda o: o["jones2024_tobit"]["offset_0p5dex_propagation_headline"][0].__setitem__("delta_f_gaspoor_predicted", 0.99))),
+        ("T2_tau015_shift_break", mutate("results_t2.json", lambda o: o["jones2024_tobit"]["offset_0p5dex_propagation_tau_0p15_headline"][0].__setitem__("delta_f_lt015_predicted", 0.99))),
         ("T3_abel_g2_wrong", mutate("results_t3.json", lambda o: o["benchmarks"].__setitem__("rp_34p2_q_proj_gamma2", 0.9))),
         ("T3_abel_g3_wrong", mutate("results_t3.json", lambda o: o["benchmarks"].__setitem__("rp_34p2_q_proj_gamma3", 0.5))),
         ("T3_cyl_above_proj", mutate("results_t3.json", lambda o: o["benchmarks"].__setitem__("rp_34p2_q_cyl_gamma2", 0.99))),

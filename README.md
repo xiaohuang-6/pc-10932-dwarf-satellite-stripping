@@ -12,7 +12,7 @@ Strictly scoped **partial result** for OpenRSI Physics Commons problem [`PC-1093
 - `scripts/prove_theorem_5.py` — SymPy/Velocity-Verlet reference orbits and orchestrator compiling/running the independent zero-dependency ISO C++17 cross-check (`-std=c++17 -O2 -Wall -Wextra -Werror`).
 - `scripts/crosscheck.cpp` — Zero-dependency ISO C++17 cross-check across Theorems 1–3, 5, plus a deterministic 4096-satellite toy forward-model ensemble (including `exp(-t_since / 2.5 Gyr)` depletion with `t_since ~ U(0.3, 4.0) Gyr`, baseline `M_HI/M* < 0.15` quenching threshold, and paired `no_rps` / `no_depletion` / `M_HI/M* < 1.0` sensitivity ablations).
 - `scripts/audit_literature.py` — Primary-source audit separating `8` `checked_by_calculation` entries (`3` pass, `5` flagged; arithmetic/algebraic checks on transcribed values, zero hardcoded booleans), `1` `textual_discrepancies_manual_reading` entry (ELVES III), `2` `modeling_sensitivity_notes` (Jones et al. 2024 Eq. 1 toy model and Samuel et al. 2023 illustrative pulse widths, neither flagged), and `23` `manual_reading_only` entries.
-- `scripts/check_all.py` — Master verification + `29`-test adversarial math/code/audit/manifest tamper suite (`27` when manifest absent).
+- `scripts/check_all.py` — Master verification + `31`-test adversarial math/code/audit/manifest tamper suite (`29` when manifest absent).
 - `scripts/build_manifest.py` — Deterministic SHA-256 `manifest.json` generator.
 - `data/` — Deterministic JSON outputs (`results_t1..t5.json`, `crosscheck_results.json`, `audit_report.json`, and `jones2024_table2.json` from `arXiv:2311.02152v2`, CC BY 4.0).
 - `trace/events.jsonl` — Redacted `pc-trace/1` provenance log.

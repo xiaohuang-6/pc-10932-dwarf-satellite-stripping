@@ -95,7 +95,9 @@ Using `data/jones2024_table2.json` (verbatim from `arXiv:2311.02152v2`, CC BY 4.
   - Inner: detected-only mean $+0.038$ vs Tobit **$-0.050 \pm 0.121$** (upward bias **`+0.087 dex`**).
   - Outer: detected-only mean $+0.413$ vs Tobit **$+0.006 \pm 0.140$** (upward bias **`+0.407 dex`**, driven by `17/32 = 53%` outer upper limits).
 - **Deficit relative to isolated Bradford et al. (2015) dwarfs (`Delta = log M_HI - log M_HI,B15`):** full Tobit MLE gives **$-0.397 \pm 0.093\,\mathrm{dex}$** ($\sigma = 0.503 \pm 0.075\,\mathrm{dex}$); inner **$-0.334 \pm 0.104$** vs outer **$-0.434 \pm 0.131$**; radial Tobit slope **$+0.174 \pm 0.104\,\mathrm{dex}/100\,\mathrm{kpc}$**.
-- **Propagating Jones et al. (2024)'s reported `0.5 dex` simulation gas deficit** at $\log M_* = 7.5$, $\Delta_{\rm obs} = 0.5\,\mathrm{dex}$, $\tau_q = 1$: shifts $f_q$ upward by **`+0.438`** ($\sigma = 0.285\,\mathrm{dex}$), **`+0.358`** ($\sigma = 0.45\,\mathrm{dex}$), or **`+0.276`** ($\sigma = 0.65\,\mathrm{dex}$).
+- **Propagating Jones et al. (2024)'s reported `0.5 dex` simulation gas deficit** at $\log M_* = 7.5$, $\Delta_{\rm obs} = 0.5\,\mathrm{dex}$:
+  - At **$M_{\rm HI}/M_* < 1.0$** ($\tau_{\rm gas} = 1$, Jones et al.'s **gas-poor** vs gas-rich dividing line — **not** a quenched fraction $f_q$, since in `data/jones2024_table2.json` `10` HI-covered satellites lie below $M_{\rm HI}/M_* = 1$ with `5` HI detections and `5` upper limits across $\log M_* = 7.56\text{–}10.07$, yet `9/10` have detected NUV star formation and `7/9` with Hα coverage have detected Hα star formation): shifts the **gas-poor fraction** upward by **`+0.438`** (`0.528 -> 0.966`, $\sigma = 0.285\,\mathrm{dex}$), **`+0.358`** (`0.518 -> 0.876`, $\sigma = 0.45\,\mathrm{dex}$), or **`+0.276`** (`0.512 -> 0.788`, $\sigma = 0.65\,\mathrm{dex}$).
+  - At **$M_{\rm HI}/M_* < 0.15$** (matching the Theorem 5 baseline quenching cut): shifts the fraction below `0.15` upward by only **`+0.141`** (`0.002 -> 0.143`, $\sigma = 0.285\,\mathrm{dex}$), **`+0.213`** (`0.037 -> 0.250`, $\sigma = 0.45\,\mathrm{dex}$), or **`+0.212`** (`0.108 -> 0.320`, $\sigma = 0.65\,\mathrm{dex}$).
 
 ---
 
